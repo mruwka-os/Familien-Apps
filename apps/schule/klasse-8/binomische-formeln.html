@@ -6,509 +6,262 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Binomi">
 <title>Binomische Formeln lernen</title>
-<meta name="claude:search" content="Interaktive Lern-App zu den drei binomischen Formeln für die 8. Klasse. Man versteht die Formeln an einem verstellbaren Flächenmodell, übt Ausmultiplizieren, Faktorisieren und Lückenaufgaben mit sofortiger Rückmeldung, jagt typische Fehler und rechnet mit Binomi-Tricks im Kopf. Farbige Quadrate und Rechtecke, Punkte und Serien wie in einer Übungs-App.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Einfache Lern-App für die binomischen Formeln, Klasse 8, mit Schwerpunkt auf den Vorzeichen. Fünf kurze Lektionen führen Schritt für Schritt von der Vorzeichenregel über die drei Formeln bis zu gemischten Aufgaben. Man tippt Plus oder Minus an und trägt Zahlen in Kästchen ein, mit sofortiger, freundlicher Rückmeldung.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10122a);--ink:light-dark(#1b1f3b,#eceefe);--mute:light-dark(#5b6080,#a9adcf);--card:light-dark(#f3f4fb,#1b1e3d);--line:light-dark(#dfe2f2,#2c3060);--hd:light-dark(#2b2f77,#1d2160);--c1:light-dark(#3949ab,#7d8fff);--c2:light-dark(#e8505b,#ff7a84);--c3:light-dark(#f2a900,#ffc94d);--ok:light-dark(#1f8a4c,#5fd394);--bad:light-dark(#c62f3b,#ff7a84)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10122a);--ink:light-dark(#1b1f3b,#eceefe);--mute:light-dark(#5b6080,#a9adcf);--card:light-dark(#f3f4fb,#1b1e3d);--line:light-dark(#d9dcef,#30346a);--hd:light-dark(#2b2f77,#1d2160);--plus:light-dark(#1f6fd1,#6fb1ff);--minus:light-dark(#d62f45,#ff7a8a);--ok:light-dark(#1f8a4c,#5fd394);--bad:light-dark(#d62f45,#ff7a8a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
-.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
-.m{font-family:"Fredoka",sans-serif;font-weight:500;white-space:nowrap}
-.card{background:var(--card);border-radius:18px;padding:18px}
-.pri{background:var(--c1);color:#fff;font-weight:800}.sec{background:var(--line);color:var(--ink);font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:800}
+button:focus-visible,input:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.p{color:var(--plus);font-weight:800}.m{color:var(--minus);font-weight:800}
+.math{font:500 clamp(24px,5.5vw,34px)/1.35 Fredoka,sans-serif}
+.pri{background:var(--hd);color:#fff}.sec{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{background:var(--hd);color:#fff;padding:20px 0 0}
-header h1{font-size:clamp(30px,6vw,46px);margin:0}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.score{display:flex;gap:18px;font-weight:800}.score small{display:block;font-weight:600;opacity:.75;font-size:13px}
-.score b{font:600 26px Fredoka,sans-serif}
-.cheat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
-.cheat div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px 12px;font:500 clamp(14px,2.4vw,19px) Fredoka,sans-serif}
-.cheat small{display:block;font:600 13px Nunito,sans-serif;opacity:.75}
-@media(max-width:640px){.cheat{grid-template-columns:1fr;gap:6px;margin:10px 0}.cheat div{padding:6px 10px;font-size:16px}.cheat small{display:inline;margin-right:.5em;font-size:14px}.cheat .lg{display:none}
- header{padding-top:12px}header h1{font-size:28px}.score{gap:14px}.score b{font-size:20px}nav a{padding:10px 12px}
- main .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px}main .chips button{flex:none;min-height:40px;padding:6px 12px}
- .card{padding:14px}main{padding-top:14px}}
-@media(min-width:1100px){.wrap{max-width:1120px}}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:800;opacity:.8}
-nav a.on{background:var(--bg);color:var(--ink);opacity:1}
-.sa{color:var(--c1)}.sb{color:var(--c2)}.sc{color:var(--c3)}
-header .sa{color:#aab6ff}header .sb{color:#ffa3aa}header .sc{color:#ffd56b}
+header{background:var(--hd);color:#fff;padding:14px 0 18px}
+header a,header button.lnk{color:#fff;opacity:.85;font-weight:800;text-decoration:none;background:none;padding:6px 0;min-height:0}
+header h1{font-size:clamp(28px,6vw,40px);margin:6px 0 0}
+header p{margin:4px 0 0;opacity:.85}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
 </style>
-<header>
- <div class="wrap">
-  <a href="../../../index.html#klasse-8" style="color:#fff;opacity:.8;font-weight:700;text-decoration:none;display:inline-block;margin-bottom:6px">← Klasse 8</a>
-  <div class="top">
-   <h1>Binomische Formeln</h1>
-   <div class="score"><div><small>Punkte</small><b id="pts">0</b></div><div><small>Serie</small><b id="stk">0</b></div><div><small>Beste Serie</small><b id="best">0</b></div></div>
-  </div>
-  <div class="cheat">
-   <div><small>1.<span class="lg"> binomische Formel</span></small>(a + b)² = <span class="sa">a²</span> + <span class="sb">2ab</span> + <span class="sc">b²</span></div>
-   <div><small>2.<span class="lg"> binomische Formel</span></small>(a − b)² = <span class="sa">a²</span> − <span class="sb">2ab</span> + <span class="sc">b²</span></div>
-   <div><small>3.<span class="lg"> binomische Formel</span></small>(a + b)(a − b) = <span class="sa">a²</span> − <span class="sc">b²</span></div>
-  </div>
-  <nav id="nav">
-   <a href="#verstehen" data-v="verstehen">Verstehen</a>
-   <a href="#ueben" data-v="ueben">Üben</a>
-   <a href="#fehler" data-v="fehler">Fehlerjagd</a>
-   <a href="#kopf" data-v="kopf">Kopfrechnen</a>
-   <a href="#fortschritt" data-v="fortschritt">Fortschritt</a>
-  </nav>
- </div>
-</header>
+<header><div class="wrap">
+ <div class="hrow"><span id="back"></span><button class="lnk" id="cheatBtn" type="button">Spickzettel</button></div>
+ <h1 id="ttl">Binomische Formeln</h1><p id="sub">Schritt für Schritt – mit Fokus auf Plus und Minus.</p>
+</div></header>
 
 <style>
-main{padding:22px 0 40px}
-section[data-v]{display:none}section.on{display:block}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.chips button{background:var(--card);color:var(--ink);font-weight:800;border:2px solid var(--line)}
-.chips button.on{background:var(--c1);color:#fff;border-color:var(--c1)}
-.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
-svg{width:100%;height:auto;display:block}
-svg text{font:600 15px Fredoka,sans-serif;text-anchor:middle;dominant-baseline:middle;fill:var(--ink)}
-svg .w{fill:#fff}svg .d{fill:#1b1f3b}
-.sl{display:grid;grid-template-columns:2.5em minmax(0,1fr) 2em;align-items:center;gap:8px;margin:6px 0}
-input[type=range]{width:100%;accent-color:var(--c1);height:32px}
-.chk{background:var(--bg);border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:600}
-.steps{padding-left:1.2em;margin:.4em 0}.steps li{margin:.3em 0}
-.tip{border-left:5px solid var(--c3);padding:8px 14px;background:var(--card);border-radius:0 12px 12px 0;margin-top:14px}
+main{padding:20px 0 48px}
+.cheat{display:none;background:var(--card);border-radius:18px;padding:16px;margin-bottom:18px}
+.cheat.on{display:block}
+.rule{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.rule div{background:var(--bg);border-radius:14px;padding:10px 14px}
+.rule b{font:500 22px Fredoka,sans-serif}.rule small{display:block;color:var(--mute);font-weight:700;font-size:15px}
+.lessons{display:grid;gap:12px}
+.les{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:18px;padding:16px;min-height:84px;width:100%}
+.les .n{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--hd);color:#fff;font:600 22px Fredoka,sans-serif}
+.les.done .n{background:var(--ok)}
+.les b{display:block;font:600 21px Fredoka,sans-serif}.les span{color:var(--mute);font-weight:700;font-size:16px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:8px;border-radius:4px;background:var(--line)}.steps i.on{background:var(--hd)}.steps i.ok{background:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.row button{flex:1 1 160px}
+.box{background:var(--bg);border-radius:14px;padding:12px 16px;margin:12px 0}
+.merk{border-left:6px solid #f2a900;background:var(--bg);border-radius:0 14px 14px 0;padding:12px 16px;margin-top:14px;font-weight:800}
+.tbl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font:500 24px Fredoka,sans-serif;text-align:center}
+.tbl div{background:var(--bg);border-radius:12px;padding:10px}
+.lines{margin:8px 0;padding:0;list-style:none}.lines li{font:500 clamp(20px,4.6vw,26px)/1.5 Fredoka,sans-serif}
+.lines li small{font:700 15px Nunito,sans-serif;color:var(--mute);margin-left:.4em}
 </style>
-<main class="wrap">
-<section data-v="verstehen">
- <div class="chips" id="fsel">
-  <button data-f="1" class="on">1. Formel (a + b)²</button><button data-f="2">2. Formel (a − b)²</button><button data-f="3">3. Formel (a + b)(a − b)</button>
- </div>
- <div class="two">
-  <div class="card">
-   <svg id="area" viewBox="0 0 320 320" role="img" aria-label="Flächenmodell"></svg>
-   <div class="sl"><label for="ra" class="m">a =</label><input type="range" id="ra" min="2" max="9" value="5"><b id="va">5</b></div>
-   <div class="sl"><label for="rb" class="m">b =</label><input type="range" id="rb" min="1" max="9" value="2"><b id="vb">2</b></div>
-   <div class="chk" id="num"></div>
-  </div>
-  <div>
-   <h2 id="ftitle"></h2>
-   <p id="fidea"></p>
-   <h3>Herleitung durch Ausmultiplizieren</h3>
-   <ol class="steps" id="fder"></ol>
-   <div class="tip" id="ftip"></div>
-  </div>
- </div>
-</section>
+<main class="wrap"><div class="cheat" id="cheat"></div><div id="view"></div></main>
 
 <style>
-.task{font:500 clamp(24px,5vw,36px)/1.3 Fredoka,sans-serif;margin:6px 0 14px;overflow-wrap:anywhere}
-.gap{display:inline-block;min-width:1.6em;border:3px dashed var(--c2);border-radius:8px;text-align:center;color:var(--c2);padding:0 .2em}
-.ans{display:flex;gap:8px;flex-wrap:wrap}
-.ans input{flex:1 1 220px;font:500 22px Fredoka,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:52px}
-.kb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:10px 0}
-.kb button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font:500 20px Fredoka,sans-serif;padding:4px 0}
-@media(max-width:520px){.kb{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.fb{margin-top:12px;padding:12px 16px;border-radius:12px;display:none;font-weight:600}
-.fb.ok{display:block;background:color-mix(in srgb,var(--ok) 15%,transparent);border-left:6px solid var(--ok)}
-.fb.bad{display:block;background:color-mix(in srgb,var(--bad) 13%,transparent);border-left:6px solid var(--bad)}
-.fb.info{display:block;background:var(--bg);border-left:6px solid var(--c1)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.lbl{font-weight:800;color:var(--mute);font-size:14px;margin:0 0 4px}
+.task{font:500 clamp(28px,7vw,42px)/1.3 Fredoka,sans-serif;text-align:center;margin:6px 0 4px}
+.tpl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font:500 clamp(26px,6.5vw,38px)/1 Fredoka,sans-serif;margin:14px 0 4px}
+.sg{width:56px;height:56px;min-height:0;padding:0;border-radius:14px;background:var(--bg);border:3px dashed var(--line);color:var(--mute);font:600 32px Fredoka,sans-serif}
+.sg.pl{color:var(--plus);border-style:solid;border-color:var(--plus)}.sg.mi{color:var(--minus);border-style:solid;border-color:var(--minus)}
+.nm{width:2.6em;height:56px;text-align:center;font:500 30px Fredoka,sans-serif;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);padding:0}
+.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 14%,var(--bg))!important}
+.bad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 12%,var(--bg))!important;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.help{text-align:center;color:var(--mute);font-weight:700;font-size:15px;margin:6px 0 0}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px;font-weight:700;display:none}
+.fb.y{display:block;background:color-mix(in srgb,var(--ok) 14%,transparent);border-left:6px solid var(--ok)}
+.fb.n{display:block;background:color-mix(in srgb,var(--bad) 12%,transparent);border-left:6px solid var(--bad)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.big2 button{min-height:76px;font:600 40px Fredoka,sans-serif;background:var(--bg);border:3px solid var(--line)}
+.big2 .pb{color:var(--plus)}.big2 .mb{color:var(--minus)}
+.which{display:grid;gap:10px;margin-top:14px}
+.which button{background:var(--bg);color:var(--ink);border:3px solid var(--line);font:500 24px Fredoka,sans-serif;text-align:left}
+.which small{display:block;font:700 15px Nunito,sans-serif;color:var(--mute)}
+.bar{font:500 26px Fredoka,sans-serif;text-align:center;margin:6px 0 0}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--mute);margin-top:16px}
+.toggle input{width:24px;height:24px;accent-color:var(--hd)}
+@media(max-width:520px){.card{padding:16px 14px}.tpl{gap:4px;font-size:24px}.sg{width:42px;height:50px;font-size:28px;border-radius:12px}.nm{width:1.8em;height:50px;font-size:24px;border-radius:12px}}
+.stars{font:600 52px Fredoka,sans-serif;text-align:center;color:#f2a900;letter-spacing:4px}
 </style>
-<section data-v="ueben">
- <p class="lbl">Stufe</p>
- <div class="chips" id="lsel">
-  <button data-l="1" class="on">1 · Ausmultiplizieren</button><button data-l="2">2 · Mit Koeffizienten</button><button data-l="3">3 · Faktorisieren</button><button data-l="4">4 · Lücken füllen</button><button data-l="5">Mix</button>
- </div>
- <p class="lbl">Formel</p>
- <div class="chips" id="ffil">
-  <button data-g="0" class="on">Alle</button><button data-g="1">1.</button><button data-g="2">2.</button><button data-g="3">3.</button>
- </div>
- <div class="card">
-  <p class="lbl" id="tq"></p>
-  <div class="task" id="tt"></div>
-  <form class="ans" id="tf" autocomplete="off"><input id="ti" autocapitalize="off" spellcheck="false" placeholder="Antwort, z. B. x² + 6x + 9"><button class="pri">Prüfen</button></form>
-  <div class="kb" id="kb"></div>
-  <div class="fb" id="tfb"></div>
-  <div class="row"><button class="sec" id="thint">Tipp</button><button class="sec" id="tsol">Lösung zeigen</button><button class="pri" id="tnext">Nächste Aufgabe</button></div>
- </div>
- <p style="color:var(--mute);font-size:14px">Schreibweise: Hochzahl als ² (Taste oben) oder ^2, Malpunkt darf weg. Beispiel: (2x+3)^2 oder 4x²+12x+9.</p>
-</section>
-
-<style>
-.stmt{font:500 clamp(24px,5vw,36px)/1.3 Fredoka,sans-serif;margin:8px 0 16px}
-.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big button{min-height:60px;font-weight:800;font-size:19px}
-.yes{background:var(--ok);color:#fff}.no{background:var(--bad);color:#fff}
-</style>
-<section data-v="fehler">
- <h2>Stimmt das?</h2>
- <p>Hier stecken die Fehler, die in Klassenarbeiten am häufigsten passieren. Entscheide: richtig oder falsch?</p>
- <div class="card">
-  <p class="lbl" id="fq"></p>
-  <div class="stmt" id="fs"></div>
-  <div class="big"><button class="yes" id="fy">Richtig</button><button class="no" id="fn">Falsch</button></div>
-  <div class="fb" id="ffb"></div>
-  <div class="row"><button class="pri" id="fnext">Nächste Aussage</button></div>
- </div>
-</section>
-
-<section data-v="kopf">
- <h2>Rechentricks mit Binomi</h2>
- <p>Mit den binomischen Formeln rechnest du schwierige Aufgaben im Kopf: 41² = (40 + 1)² oder 23 · 17 = (20 + 3)(20 − 3).</p>
- <div class="card">
-  <div class="task" id="kt"></div>
-  <form class="ans" id="kf" autocomplete="off"><input id="ki" inputmode="numeric" placeholder="Ergebnis"><button class="pri">Prüfen</button></form>
-  <div class="fb" id="kfb"></div>
-  <div class="row"><button class="sec" id="kh">Tipp</button><button class="pri" id="kn">Nächste Aufgabe</button></div>
- </div>
-</section>
-
-<style>
-.bars{display:grid;gap:12px;margin:14px 0}
-.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-weight:600}
-.bar i{display:block;height:22px;border-radius:11px;background:var(--line);overflow:hidden}.bar i b{display:block;height:100%;background:var(--c1);border-radius:11px}
-@media(max-width:520px){.bar{grid-template-columns:7em minmax(0,1fr) 4.5em;font-size:15px}}
-</style>
-<section data-v="fortschritt">
- <h2>Dein Fortschritt</h2>
- <p>Anteil richtiger Antworten beim ersten Versuch. Wird nur auf diesem Gerät gespeichert.</p>
- <div class="card"><div class="bars" id="bars"></div></div>
- <div class="row"><button class="sec" id="reset">Fortschritt zurücksetzen</button></div>
- <p id="rq" style="display:none">Wirklich alles löschen? <button class="no" id="ry">Ja, löschen</button> <button class="sec" id="rn">Abbrechen</button></p>
-</section>
-</main>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const P='<span class="p">+</span>',M='<span class="m">−</span>';
+const sg=s=>s==='+'?P:M;
+const BACK='<a href="../../../index.html#klasse-8">← Klasse 8</a>';   /* wird in der Familien-Version durch einen Link ersetzt */
 
-/* ---------- Speicher ---------- */
-const KEY='binomi-v1';
-let S={pts:0,stk:0,best:0,st:{}};
-try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-function score(cat,first,pts){
- const s=S.st[cat]||[0,0];s[1]++;if(first)s[0]++;S.st[cat]=s;
- if(first){S.stk++;S.best=Math.max(S.best,S.stk)}else S.stk=0;
- S.pts+=pts;save();paint();
-}
-function paint(){$('pts').textContent=S.pts;$('stk').textContent=S.stk;$('best').textContent=S.best}
-paint();
+let done={};try{done=JSON.parse(localStorage.getItem('binomi2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('binomi2',JSON.stringify(done))}catch(e){}};
 
-/* ---------- Navigation ---------- */
-const views=['verstehen','ueben','fehler','kopf','fortschritt'];
-function show(){
- const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'verstehen';
- document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
- if(v==='fortschritt')bars();
-}
-addEventListener('hashchange',show);
+/* ---------- Spickzettel ---------- */
+const CHEAT=`<h3>Spickzettel</h3><div class="rule">
+<div><b>(a ${P} b)² = a² ${P} 2ab ${P} b²</b><small>1. Formel: alles plus</small></div>
+<div><b>(a ${M} b)² = a² ${M} 2ab ${P} b²</b><small>2. Formel: Mitte minus, hinten plus</small></div>
+<div><b>(a ${P} b)(a ${M} b) = a² ${M} b²</b><small>3. Formel: keine Mitte, hinten minus</small></div>
+<div><b>${M} · ${M} = ${P} &nbsp; ${P} · ${M} = ${M}</b><small>Gleiche Zeichen → plus. Verschiedene → minus.</small></div></div>`;
+$('cheat').innerHTML=CHEAT;
+$('cheatBtn').addEventListener('click',()=>$('cheat').classList.toggle('on'));
 
-/* ---------- Polynome ---------- */
-const kOf=m=>Object.keys(m).filter(v=>m[v]).sort().map(v=>v+m[v]).join('');
-const mOf=k=>{const m={};k.replace(/([a-z])(\d+)/g,(_,v,e)=>{m[v]=+e});return m};
-function add(p,q,s=1){const r={...p};for(const k in q)r[k]=(r[k]||0)+s*q[k];return r}
-function mul(p,q){const r={};for(const a in p)for(const b in q){const m=mOf(a),n=mOf(b);for(const v in n)m[v]=(m[v]||0)+n[v];const k=kOf(m);r[k]=(r[k]||0)+p[a]*q[b]}return r}
-function pw(p,e){if(e<0||e>6||e%1)throw new Error('Diese Hochzahl kann ich nicht verarbeiten.');let r={'':1};for(let i=0;i<e;i++)r=mul(r,p);return r}
-const same=(p,q)=>Object.values(add(p,q,-1)).every(c=>Math.abs(c)<1e-9);
-const co=(p,m)=>p[kOf(m)]||0;
-
-function tok(s){
- s=s.replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/,/g,'.').replace(/\s+/g,'');
- const t=[];let i=0;
- while(i<s.length){
-  const c=s[i];
-  if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const n=parseFloat(s.slice(i,j));if(isNaN(n))throw new Error('Eine Zahl ist unlesbar.');t.push({k:'n',v:n});i=j}
-  else if(/[a-zA-Z]/.test(c)){t.push({k:'v',v:c.toLowerCase()});i++}
-  else if(c==='²'||c==='³'){t.push({k:'p',v:c==='²'?2:3});i++}
-  else if('+-*()^'.includes(c)){t.push({k:c});i++}
-  else throw new Error('Das Zeichen „'+c+'“ verstehe ich nicht.');
- }
- return t;
-}
-function parse(str){
- const t=tok(str);let i=0;
- if(!t.length)throw new Error('Bitte gib erst etwas ein.');
- const pk=()=>t[i]&&t[i].k;
- function expr(){let p=term();while(pk()==='+'||pk()==='-'){const s=t[i++].k==='-'?-1:1;p=add(p,term(),s)}return p}
- function term(){let p=unary();for(;;){const k=pk();if(k==='*'){i++;p=mul(p,unary())}else if(k==='n'||k==='v'||k==='('){p=mul(p,power())}else break}return p}
- function unary(){let s=1;while(pk()==='-'||pk()==='+'){if(t[i++].k==='-')s=-s}const p=power();return s<0?add({},p,-1):p}
- function power(){let p=atom();for(;;){const k=pk();if(k==='p')p=pw(p,t[i++].v);else if(k==='^'){i++;const n=t[i++];if(!n||n.k!=='n')throw new Error('Nach ^ fehlt die Hochzahl.');p=pw(p,n.v)}else break}return p}
- function atom(){const x=t[i++];if(!x)throw new Error('Am Ende fehlt noch etwas.');
-  if(x.k==='n')return{'':x.v};if(x.k==='v')return{[x.v+'1']:1};
-  if(x.k==='('){const r=expr();if(pk()!==')')throw new Error('Eine Klammer ist nicht geschlossen.');i++;return r}
-  throw new Error('An der Stelle „'+(x.k==='p'?'²':x.k)+'“ stimmt etwas nicht.')}
- const r=expr();if(i<t.length)throw new Error(t[i].k===')'?'Da ist eine Klammer zu viel.':'Da ist etwas übrig, das ich nicht verstehe.');
- return r;
-}
-
-/* ---------- Darstellung ---------- */
-const sup=e=>e===1?'':e===2?'²':e===3?'³':'^'+e;
-const vs=m=>Object.keys(m).filter(v=>m[v]).sort().map(v=>v+sup(m[v])).join('');
-function mono(c,m){const v=vs(m),a=Math.abs(c);return (v&&a===1?'':String(a).replace('.',','))+v}
-function terms(list){return list.filter(x=>x.c).map((x,i)=>(i?(x.c<0?' − ':' + '):(x.c<0?'−':''))+mono(x.c,x.m)).join('')}
-const polyOf=list=>{const p={};list.forEach(x=>{const k=kOf(x.m);p[k]=(p[k]||0)+x.c});return p};
-const P=x=>mono(x.c,x.m);                            // Teil eines Binoms
-const PB=x=>(x.c!==1&&vs(x.m)?'('+P(x)+')':P(x));    // in Klammern, wenn nötig
-const sq=x=>{const m={};for(const v in x.m)m[v]=x.m[v]*2;return{c:x.c*x.c,m}};
-const dbl=(a,b,s=1)=>{const m={...a.m};for(const v in b.m)m[v]=(m[v]||0)+b.m[v];return{c:s*2*a.c*b.c,m}};
-const neg=x=>({c:-x.c,m:x.m});
-function binom(f,a,b,swap){
- if(f===1)return '('+P(a)+' + '+P(b)+')²';
- if(f===2)return '('+P(a)+' − '+P(b)+')²';
- return swap?'('+P(a)+' − '+P(b)+')('+P(a)+' + '+P(b)+')':'('+P(a)+' + '+P(b)+')('+P(a)+' − '+P(b)+')';
-}
-const expd=(f,a,b)=>f===1?[sq(a),dbl(a,b),sq(b)]:f===2?[sq(a),dbl(a,b,-1),sq(b)]:[sq(a),neg(sq(b))];
-
-/* ---------- Verstehen ---------- */
-let F=1;
-const INFO={
- 1:{t:'1. binomische Formel: (a + b)²',i:'Ein Quadrat mit der Seitenlänge a + b besteht aus vier Teilen: einem großen Quadrat a², einem kleinen Quadrat b² und zwei gleichen Rechtecken a · b. Deshalb steht in der Mitte 2ab.',
-  d:['(a + b)² = (a + b) · (a + b)','= a · a + a · b + b · a + b · b','= a² + ab + ab + b²','= <b>a² + 2ab + b²</b>'],
-  tip:'Der häufigste Fehler: (a + b)² = a² + b². Dabei fehlen die beiden Rechtecke, also 2ab.'},
- 2:{t:'2. binomische Formel: (a − b)²',i:'Vom großen Quadrat a² ziehst du rechts und unten je einen Streifen a · b ab. Die kleine Ecke b² gehört zu beiden Streifen, wurde also zweimal abgezogen. Darum kommt sie einmal wieder dazu: + b².',
-  d:['(a − b)² = (a − b) · (a − b)','= a · a − a · b − b · a + b · b','= a² − ab − ab + b²','= <b>a² − 2ab + b²</b>'],
-  tip:'b² ist immer positiv, denn (−b) · (−b) = +b². Nur der Mittelterm bekommt das Minus.'},
- 3:{t:'3. binomische Formel: (a + b)(a − b)',i:'Schneide aus dem Quadrat a² die Ecke b² heraus. Den unteren Streifen legst du rechts an: Es entsteht ein Rechteck mit den Seiten a + b und a − b. Die Fläche bleibt a² − b².',
-  d:['(a + b)(a − b) = a · a − a · b + b · a − b · b','= a² − ab + ab − b²','−ab und +ab heben sich auf','= <b>a² − b²</b>'],
-  tip:'Erkennungszeichen: einmal Plus, einmal Minus, sonst gleiche Klammern. Es gibt keinen Mittelterm.'}
-};
-const R=(x,y,w,h,f,lab,cls)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="var(--card)" stroke-width="2"/>`+(lab?`<text x="${x+w/2}" y="${y+h/2}" class="${cls||'w'}">${lab}</text>`:'');
-const D=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
-const T=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
-function draw(){
- const ra=$('ra'),rb=$('rb');
- rb.max=F===1?9:Math.max(1,+ra.value-1);
- if(+rb.value>+rb.max)rb.value=rb.max;
- const a=+ra.value,b=+rb.value;$('va').textContent=a;$('vb').textContent=b;
- const svg=$('area');let h='';const o=36;
- if(F===1){
-  svg.setAttribute('viewBox','0 0 320 320');const s=270/(a+b),A=a*s,B=b*s;
-  h=R(o,o,A,A,'var(--c1)','a²')+R(o+A,o,B,A,'var(--c2)','ab')+R(o,o+A,A,B,'var(--c2)','ab')+R(o+A,o+A,B,B,'var(--c3)','b²','d')
-   +T(o+A/2,18,'a')+T(o+A+B/2,18,'b')+T(16,o+A/2,'a')+T(16,o+A+B/2,'b');
-  $('num').innerHTML=`Mit a = ${a} und b = ${b}: (${a} + ${b})² = ${(a+b)**2} &nbsp;und&nbsp; ${a*a} + ${2*a*b} + ${b*b} = ${a*a+2*a*b+b*b} ✓`;
- }else if(F===2){
-  svg.setAttribute('viewBox','0 0 320 320');const s=270/a,C=(a-b)*s,B=b*s,A=a*s;
-  h=R(o,o,C,C,'var(--c1)','(a−b)²')+R(o+C,o,B,C,'var(--c2)','')+R(o,o+C,C,B,'var(--c2)','')+R(o+C,o+C,B,B,'var(--c3)','b²','d')
-   +D(o+C,o,B,A)+D(o,o+C,A,B)+`<text x="${o+C+B/2}" y="${o+C/2}" class="w">ab</text><text x="${o+C/2}" y="${o+C+B/2}" class="w">ab</text>`
-   +T(o+C/2,18,'a − b')+T(o+C+B/2,18,'b')+T(16,o+C/2,'a−b').replace('<text','<text transform="rotate(-90 16 '+(o+C/2)+')"')+T(16,o+C+B/2,'b');
-  $('num').innerHTML=`Mit a = ${a} und b = ${b}: (${a} − ${b})² = ${(a-b)**2} &nbsp;und&nbsp; ${a*a} − ${2*a*b} + ${b*b} = ${a*a-2*a*b+b*b} ✓`;
- }else{
-  svg.setAttribute('viewBox','0 0 640 320');const s=Math.min(260/a,520/(2*a+b)),A=a*s,B=b*s,C=(a-b)*s,X=o+A+70;
-  h=R(o,o,A,C,'var(--c1)','')+R(o,o+C,C,B,'var(--c2)','')+D(o+C,o+C,B,B)+T(o+C+B/2,o+C+B/2,'b²')
-   +T(o+A/2,18,'a')+T(16,o+C/2,'a−b').replace('<text','<text transform="rotate(-90 16 '+(o+C/2)+')"')+T(16,o+C+B/2,'b')
-   +`<text x="${o+A+35}" y="${o+C/2}">→</text>`
-   +R(X,o,A,C,'var(--c1)','')+R(X+A,o,B,C,'var(--c2)','')+T(X+A/2,18,'a')+T(X+A+B/2,18,'b')
-   +`<text x="${X+(A+B)/2}" y="${o+C+22}">(a + b)(a − b)</text><text x="${o+A/2}" y="${Math.min(o+A+22,312)}">a² − b²</text>`;
-  $('num').innerHTML=`Mit a = ${a} und b = ${b}: (${a} + ${b}) · (${a} − ${b}) = ${(a+b)*(a-b)} &nbsp;und&nbsp; ${a*a} − ${b*b} = ${a*a-b*b} ✓`;
- }
- svg.innerHTML=h;
-}
-function fshow(){
- const I=INFO[F];$('ftitle').textContent=I.t;$('fidea').textContent=I.i;
- $('fder').innerHTML=I.d.map(x=>'<li class="m" style="white-space:normal">'+x+'</li>').join('');$('ftip').textContent=I.tip;
- document.querySelectorAll('#fsel button').forEach(b=>b.classList.toggle('on',+b.dataset.f===F));draw();
-}
-$('fsel').addEventListener('click',e=>{const b=e.target.closest('button');if(b){F=+b.dataset.f;fshow()}});
-$('ra').addEventListener('input',draw);$('rb').addEventListener('input',draw);
-fshow();
-
-/* ---------- Üben ---------- */
-let L=1,G=0,cur=null;
-const V1=['x','a','y','b','z','m'],V2=[['x','y'],['a','b'],['m','n'],['p','q']];
-function parts(lvl){
- if(lvl===1)return[{c:1,m:{[pick(V1)]:1}},{c:rnd(1,9),m:{}}];
- if(Math.random()<.5)return[{c:rnd(2,6),m:{[pick(V1)]:1}},{c:rnd(1,9),m:{}}];
- const[v,w]=pick(V2);let c1=rnd(1,6),c2=rnd(1,5);if(c1===1&&c2===1)c1=rnd(2,6);return[{c:c1,m:{[v]:1}},{c:c2,m:{[w]:1}}];
-}
-function make(){
- let lvl=L===5?rnd(1,4):L;const f=G||rnd(1,3);
- const easy=L===5?Math.random()<.4:Math.random()<.5;
- let[a,b]=parts(lvl===1||(lvl>2&&easy)?1:2);
- if(lvl===1&&f!==3&&Math.random()<.3)[a,b]=[b,a];   // z. B. (4 + x)²
- const swap=Math.random()<.5;
- const ex=expd(f,a,b),exP=polyOf(ex),bi=binom(f,a,b,swap);
- const t={f,a,b,ex,exP,bi};
- if(lvl<=2){t.type='expand';t.q='Multipliziere aus.';t.html=bi+' = ?';t.ph='z. B. x² + 6x + 9'}
- else if(lvl===3){t.type='factor';t.q='Schreibe als Produkt (faktorisiere).';t.html=terms(ex)+' = ?';t.ph='z. B. (x + 3)²'}
- else{
-  t.type='gap';t.q='Was gehört in das Kästchen?';t.ph='fehlender Term';
-  const g='<span class="gap">?</span>',op=f===2?' − ':' + ';
-  const ch=f===3?pick(['b','a']):pick(['b','ab','bb','a']);
-  const left=(x,y)=>f===3?'('+x+' + '+y+')('+x+' − '+y+')':'('+x+op+y+')²';
-  const right=list=>terms(list);
-  if(ch==='b'){t.html=left(P(a),g)+' = '+right(ex);t.want={c:b.c,m:b.m}}
-  else if(ch==='a'){t.html=left(g,P(b))+' = '+right(ex);t.want={c:a.c,m:a.m}}
-  else{
-   const idx=ch==='ab'?1:2;const shown=ex.map((x,i)=>i===idx?null:x);
-   const sgn=idx===1&&f===2?' − ':' + ';
-   t.html=left(P(a),P(b))+' = '+mono(ex[0].c,ex[0].m)+(idx===1?sgn+g+' + '+mono(ex[2].c,ex[2].m):(f===2?' − ':' + ')+mono(Math.abs(ex[1].c),ex[1].m)+' + '+g);
-   t.want={c:Math.abs(ex[idx].c),m:ex[idx].m};
-  }
-  t.wantP=polyOf([t.want]);
- }
- return t;
-}
-function solution(t){
- const{a,b,f,ex}=t,res=terms(ex);
- const ab=`a = ${P(a)}, &nbsp;b = ${P(b)}`;
- const s1=`a² = ${PB(a)}² = ${mono(sq(a).c,sq(a).m)}`,s3=`b² = ${PB(b)}² = ${mono(sq(b).c,sq(b).m)}`;
- const s2=`2ab = 2 · ${PB(a)} · ${PB(b)} = ${mono(dbl(a,b).c,dbl(a,b).m)}`;
- const fm=['','(a + b)² = a² + 2ab + b²','(a − b)² = a² − 2ab + b²','(a + b)(a − b) = a² − b²'][f];
- let li=[`${f}. binomische Formel: ${fm}`,ab,s1];if(f!==3)li.push(s2);li.push(s3);
- if(t.type==='factor')li.push(`Also: ${res} = <b>${t.bi}</b>`);else li.push(`Also: ${t.bi} = <b>${res}</b>`);
- if(t.type==='gap')li.push(`Ins Kästchen gehört: <b>${mono(t.want.c,t.want.m)}</b>`);
- return '<ol class="steps">'+li.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
-}
-function hint(t){
- if(t.type==='factor')return t.f===3?'Zwei Quadratzahlen mit Minus dazwischen und kein Mittelterm – das ist die 3. Formel: a² − b² = (a + b)(a − b). Was ist a, was ist b?':
-  `Suche zwei Quadrate: Wovon ist ${mono(sq(t.a).c,sq(t.a).m)} das Quadrat, wovon ${mono(sq(t.b).c,sq(t.b).m)}? Prüfe dann den Mittelterm mit 2ab. Das Vorzeichen in der Mitte verrät, ob + oder −.`;
- if(t.type==='gap')return 'Schreib dir die Formel hin und bestimme a und b. Rechne dann a², 2ab und b² aus und vergleiche mit der Gleichung.';
- return `Das ist die ${t.f}. binomische Formel. Hier ist a = ${P(t.a)} und b = ${P(t.b)}.`;
-}
-function diagnose(t,p){
- const{a,b,f}=t,A2=sq(a),B2=sq(b),M=dbl(a,b);
- if(f!==3&&Math.abs(co(p,M.m))<1e-9&&Math.abs(co(p,A2.m)-A2.c)<1e-9)return 'Der Mittelterm 2ab fehlt. Denk an die zwei Rechtecke im Flächenmodell.';
- if(f!==3&&Math.abs(Math.abs(co(p,M.m))-Math.abs(M.c)/2)<1e-9)return 'Fast: Der Mittelterm ist 2 · a · b, nicht nur a · b.';
- if(co(p,B2.m)<0&&f!==3)return 'b² ist immer positiv – auch bei der 2. Formel.';
- if(f===2&&co(p,M.m)>0)return 'Bei (a − b)² ist der Mittelterm negativ: −2ab.';
- if(Math.abs(co(p,A2.m)-A2.c)>1e-9&&a.c!==1)return `Achtung: ${PB(a)}² = ${mono(A2.c,A2.m)}. Die Zahl vor der Variablen wird mitquadriert.`;
- if(Math.abs(co(p,B2.m)-(f===3?-B2.c:B2.c))>1e-9&&b.c!==1&&vs(b.m))return `Achtung: ${PB(b)}² = ${mono(B2.c,B2.m)}. Die Zahl vor der Variablen wird mitquadriert.`;
- if(f===3&&co(p,B2.m)>0)return 'Bei (a + b)(a − b) steht zwischen a² und b² ein Minus.';
- return 'Das stimmt noch nicht. Rechne a², 2ab und b² einzeln aus.';
-}
-let tries=0,done=false;
-function next(){
- cur=make();tries=0;done=false;
- $('tq').textContent=cur.q;$('tt').innerHTML=cur.html;$('ti').value='';$('ti').placeholder=cur.ph;
- const fb=$('tfb');fb.className='fb';fb.innerHTML='';
-}
-function fbk(el,cls,html){el.className='fb '+cls;el.innerHTML=html}
-$('tf').addEventListener('submit',e=>{
- e.preventDefault();if(!cur)return;
- if(done){next();return}
- const raw=$('ti').value,fb=$('tfb');let p;
- try{p=parse(raw)}catch(err){fbk(fb,'info',err.message);return}
- const t=cur;let ok=false,msg='';
- if(t.type==='expand'){
-  if(/\(/.test(raw)){fbk(fb,'info','Bitte ohne Klammern – die Klammer soll ja gerade aufgelöst werden.');return}
-  ok=same(p,t.exP);if(!ok)msg=diagnose(t,p);
- }else if(t.type==='factor'){
-  if(!/\)\s*(\^|²|\(|\*|·)/.test(raw)){fbk(fb,'info','Das ist noch kein Produkt. Gesucht ist eine Schreibweise mit Klammern, z. B. (x + 3)² oder (x + 3)(x − 3).');return}
-  ok=same(p,t.exP);if(!ok)msg='Wenn du deine Klammer ausmultiplizierst, kommt etwas anderes heraus. Prüfe a, b und das Vorzeichen.';
- }else{
-  if(same(p,add({},t.wantP,-1))){fbk(fb,'info','Fast! Das Vorzeichen steht schon vor dem Kästchen – trag den Term ohne Minus ein.');return}
-  ok=same(p,t.wantP);if(!ok)msg='Leider nicht. Rechne die Formel einmal vollständig aus und vergleiche.';
- }
- tries++;
- if(ok){
-  done=true;const pts=tries===1?10:5;score('f'+t.f+(t.type==='factor'?'f':t.type==='gap'?'g':'e'),tries===1,pts);
-  fbk(fb,'ok',(tries===1?'Richtig! +10 Punkte':'Richtig – im zweiten Anlauf. +5 Punkte')+solution(t)+'<small>Enter oder „Nächste Aufgabe“ für weiter.</small>');
- }else{
-  if(tries===1)S.stk=0,save(),paint();
-  fbk(fb,'bad',msg+(tries>=2?' <br>Tipp: Unter „Lösung zeigen“ siehst du den Rechenweg.':''));
- }
-});
-$('thint').addEventListener('click',()=>{if(cur&&!done)fbk($('tfb'),'info',hint(cur))});
-$('tsol').addEventListener('click',()=>{if(!cur)return;if(!done){score('f'+cur.f+(cur.type==='factor'?'f':cur.type==='gap'?'g':'e'),false,0)}done=true;fbk($('tfb'),'info','So geht’s:'+solution(cur))});
-$('tnext').addEventListener('click',next);
-$('lsel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=+b.dataset.l;document.querySelectorAll('#lsel button').forEach(x=>x.classList.toggle('on',x===b));next()});
-$('ffil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G=+b.dataset.g;document.querySelectorAll('#ffil button').forEach(x=>x.classList.toggle('on',x===b));next()});
-const keys=['x','y','a','b','²','(',')','+','−','⌫'];
-$('kb').innerHTML=keys.map(k=>`<button type="button" data-k="${k}" aria-label="${k==='⌫'?'Löschen':k}">${k}</button>`).join('');
-$('kb').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
-$('kb').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,inp=$('ti');
- const s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??s;
- if(k==='⌫'){const st=s===en?Math.max(0,s-1):s;inp.value=inp.value.slice(0,st)+inp.value.slice(en);inp.setSelectionRange(st,st)}
- else{inp.value=inp.value.slice(0,s)+k+inp.value.slice(en);inp.setSelectionRange(s+k.length,s+k.length)}
- inp.focus();
-});
-next();
-
-/* ---------- Fehlerjagd ---------- */
-const ST=[
- ['(x + 3)² = x² + 9',0,'Der Mittelterm fehlt: (x + 3)² = x² + 6x + 9.'],
- ['(x − 4)² = x² − 8x + 16',1,'Genau: a² − 2ab + b² mit a = x und b = 4.'],
- ['(a − b)² = a² − b²',0,'Das verwechselt die 2. mit der 3. Formel. Richtig: a² − 2ab + b².'],
- ['(x + 5)(x − 5) = x² − 25',1,'3. binomische Formel: a² − b² mit b² = 25.'],
- ['(2x + 1)² = 2x² + 4x + 1',0,'(2x)² = 4x², die 2 wird mitquadriert. Richtig: 4x² + 4x + 1.'],
- ['(x − 3)² = x² − 6x − 9',0,'b² ist immer positiv: (x − 3)² = x² − 6x + 9.'],
- ['(3a + 2b)² = 9a² + 12ab + 4b²',1,'a² = 9a², 2ab = 2 · 3a · 2b = 12ab, b² = 4b².'],
- ['(y + 7)(y − 7) = y² − 14y − 49',0,'Bei der 3. Formel gibt es keinen Mittelterm: y² − 49.'],
- ['x² + 10x + 25 = (x + 5)²',1,'25 = 5² und 10x = 2 · x · 5 – passt.'],
- ['49 − x² = (7 − x)(7 + x)',1,'49 = 7², also a² − b² = (a − b)(a + b). Die Reihenfolge der Faktoren ist egal.'],
- ['x² + 9 = (x + 3)²',0,'Für (x + 3)² fehlt 6x. x² + 9 lässt sich mit den binomischen Formeln nicht faktorisieren.'],
- ['(5 − x)² = 25 − 10x + x²',1,'a = 5, b = x: 25 − 10x + x².'],
- ['x² − 16 = (x − 4)²',0,'(x − 4)² wäre x² − 8x + 16. Richtig: x² − 16 = (x + 4)(x − 4).'],
- ['(2x − 3)(2x + 3) = 4x² − 9',1,'(2x)² − 3² = 4x² − 9.'],
- ['(x + 2)² = x² + 2x + 4',0,'2ab = 2 · x · 2 = 4x. Richtig: x² + 4x + 4.'],
- ['(−x − 2)² = x² + 4x + 4',1,'(−x − 2)² = (−(x + 2))² = (x + 2)², weil ein Minus im Quadrat verschwindet.'],
- ['4x² − 12x + 9 = (2x − 3)²',1,'4x² = (2x)², 9 = 3², 12x = 2 · 2x · 3, Mitte negativ → 2. Formel.'],
- ['(x + y)² = x² + xy + y²',0,'Es sind zwei Rechtecke xy, also 2xy: x² + 2xy + y².'],
- ['(4 + a)(4 − a) = 16 − a²',1,'a² − b² mit 4 und a: 16 − a².'],
- ['(3x)² = 3x²',0,'Die Klammer quadriert alles: (3x)² = 9x².']
+/* ---------- Lektionen ---------- */
+const L=[
+ {id:'vz',t:'Die Vorzeichen-Regel',s:'Plus mal Minus – was kommt raus?',learn:[
+  `<h2>Malnehmen mit Vorzeichen</h2><p>Beim Malnehmen musst du dir nur eine Frage stellen:<br><b>Sind die beiden Vorzeichen gleich oder verschieden?</b></p>
+   <div class="tbl"><div>${P} · ${P} = ${P}</div><div>${M} · ${M} = ${P}</div><div>${P} · ${M} = ${M}</div><div>${M} · ${P} = ${M}</div></div>
+   <div class="merk">Gleich → plus. Verschieden → minus.</div>`,
+  `<h2>Darum ist ein Quadrat immer plus</h2><p>Beim Quadrieren nimmst du eine Zahl mit sich selbst mal. Die Vorzeichen sind also immer gleich:</p>
+   <ul class="lines"><li>(${M}3)² = (${M}3) · (${M}3) = ${P}9</li><li>(${P}3)² = (${P}3) · (${P}3) = ${P}9</li></ul>
+   <div class="merk">Ein Quadrat ist nie minus. Das brauchst du gleich bei den Formeln!</div>`]},
+ {id:'f1',f:1,t:'1. Formel: (a + b)²',s:'Alles bleibt plus',learn:[
+  `<h2>(x + 3)² heißt: zweimal die Klammer</h2><p class="math">(x ${P} 3)² = (x ${P} 3) · (x ${P} 3)</p><p>Jetzt nimmst du jeden Teil der ersten Klammer mit jedem Teil der zweiten mal.</p>`,
+  `<h2>Jeder mit jedem</h2><ul class="lines"><li>x · x = x²</li><li>x · ${P}3 = ${P}3x</li><li>${P}3 · x = ${P}3x</li><li>${P}3 · ${P}3 = ${P}9 <small>plus mal plus</small></li></ul><p>Die beiden ${P}3x in der Mitte zählst du zusammen: ${P}6x.</p>`,
+  `<h2>Ergebnis</h2><p class="math">(x ${P} 3)² = x² ${P} 6x ${P} 9</p><div class="box">Mitte: <b>2 · x · 3 = 6x</b><br>Hinten: <b>3 · 3 = 9</b></div><div class="merk">Bei (a ${P} b)² ist alles plus.</div>`]},
+ {id:'f2',f:2,t:'2. Formel: (a − b)²',s:'Mitte minus, hinten plus',learn:[
+  `<h2>Jetzt mit Minus in der Klammer</h2><p class="math">(x ${M} 3)² = (x ${M} 3) · (x ${M} 3)</p><p>Gleicher Trick: jeder mit jedem. Achte genau auf die Vorzeichen!</p>`,
+  `<h2>Jeder mit jedem</h2><ul class="lines"><li>x · x = x²</li><li>x · ${M}3 = ${M}3x <small>plus mal minus</small></li><li>${M}3 · x = ${M}3x <small>minus mal plus</small></li><li>${M}3 · ${M}3 = ${P}9 <small>minus mal minus!</small></li></ul>`,
+  `<h2>Ergebnis</h2><p class="math">(x ${M} 3)² = x² ${M} 6x ${P} 9</p><div class="box">Die Mitte bekommt das Minus aus der Klammer.<br>Hinten steht ein Quadrat – und ein Quadrat ist immer plus.</div><div class="merk">Mitte minus, hinten plus.</div>`]},
+ {id:'f3',f:3,t:'3. Formel: (a + b)(a − b)',s:'Keine Mitte, hinten minus',learn:[
+  `<h2>Einmal Plus, einmal Minus</h2><p class="math">(x ${P} 3) · (x ${M} 3)</p><p>Die Klammern sind fast gleich – nur das Vorzeichen ist anders.</p>`,
+  `<h2>Jeder mit jedem</h2><ul class="lines"><li>x · x = x²</li><li>x · ${M}3 = ${M}3x</li><li>${P}3 · x = ${P}3x</li><li>${P}3 · ${M}3 = ${M}9 <small>plus mal minus</small></li></ul><p>${M}3x und ${P}3x heben sich auf. Die Mitte ist weg!</p>`,
+  `<h2>Ergebnis</h2><p class="math">(x ${P} 3)(x ${M} 3) = x² ${M} 9</p><div class="merk">Keine Mitte, hinten minus.</div>`]},
+ {id:'mix',f:0,t:'Alles gemischt',s:'Erst erkennen, dann lösen',learn:[
+  `<h2>Welche Formel ist es?</h2><p>Schau zuerst nur auf die Klammer:</p>
+   <div class="rule"><div><b>(… ${P} …)²</b><small>→ 1. Formel: alles plus</small></div><div><b>(… ${M} …)²</b><small>→ 2. Formel: Mitte minus, hinten plus</small></div><div><b>(… ${P} …)(… ${M} …)</b><small>→ 3. Formel: keine Mitte, hinten minus</small></div></div>`]}
 ];
-let deck=[],cs=null,fdone=false,fcount=0;
-function fnext(){
- if(!deck.length)deck=shuffle(ST.slice());cs=deck.pop();fdone=false;fcount++;
- $('fq').textContent='Aussage '+fcount;$('fs').textContent=cs[0];const fb=$('ffb');fb.className='fb';
-}
-function fans(v){
- if(fdone)return;fdone=true;const ok=(v===cs[1]);score('err',ok,ok?5:0);
- fbk($('ffb'),ok?'ok':'bad',(ok?'Richtig erkannt! +5 Punkte. ':'Nicht ganz. ')+'Die Aussage ist <b>'+(cs[1]?'richtig':'falsch')+'</b>. '+cs[2]);
-}
-$('fy').addEventListener('click',()=>fans(1));$('fn').addEventListener('click',()=>fans(0));$('fnext').addEventListener('click',fnext);
-fnext();
+const N=5; // Aufgaben pro Lektion
 
-/* ---------- Kopfrechnen ---------- */
-let kc=null,kt=0,kd=false;
-const fmt=n=>n.toLocaleString('de-DE');
-function knext(){
- kt=0;kd=false;const r=Math.random();
- if(r<.6){
-  const m=Math.random()<.2?100:10*rnd(2,9),d=rnd(1,m===100?5:3),p=Math.random()<.5?1:-1,n=m+p*d;
-  kc={q:n+'² = ?',v:n*n,h:`Schreib ${n} als ${m} ${p>0?'+':'−'} ${d} und nutze die ${p>0?'1.':'2.'} binomische Formel.`,
-   s:`${n}² = (${m} ${p>0?'+':'−'} ${d})² = ${fmt(m*m)} ${p>0?'+':'−'} ${fmt(2*m*d)} + ${d*d} = <b>${fmt(n*n)}</b>`};
- }else{
-  const m=10*rnd(2,9),d=rnd(1,4);
-  kc={q:(m+d)+' · '+(m-d)+' = ?',v:m*m-d*d,h:`Beide Zahlen liegen gleich weit von ${m} entfernt. Das riecht nach der 3. Formel.`,
-   s:`${m+d} · ${m-d} = (${m} + ${d})(${m} − ${d}) = ${fmt(m*m)} − ${d*d} = <b>${fmt(m*m-d*d)}</b>`};
+/* ---------- Ansichten ---------- */
+let st={};
+function head(t,s,back){$('ttl').textContent=t;$('sub').textContent=s;$('back').innerHTML=back}
+function home(){
+ st={};head('Binomische Formeln','Schritt für Schritt – mit Fokus auf Plus und Minus.',BACK);
+ $('view').innerHTML=`<p style="margin-top:0">Fang oben an. Jede Lektion: kurz erklärt, dann ${N} Aufgaben.</p><div class="lessons">`+
+  L.map((l,i)=>`<button class="les ${done[l.id]?'done':''}" data-i="${i}"><span class="n">${done[l.id]?'✓':i+1}</span><span><b>${l.t}</b><span>${l.s}</span></span></button>`).join('')+'</div>';
+ scrollTo(0,0);
+}
+$('view').addEventListener('click',e=>{const b=e.target.closest('.les');if(b)start(+b.dataset.i)});
+function start(i){st={i,l:L[i],step:0,task:0,first:0,hard:st.hard||false};learn()}
+function learn(){
+ const{l,step}=st;head(l.t,'Erklärung '+(step+1)+' von '+l.learn.length,'<button class="lnk" id="hb">← Übersicht</button>');
+ $('view').innerHTML=`<div class="steps">${l.learn.map((_,k)=>`<i class="${k<=step?'on':''}"></i>`).join('')}</div><div class="card">${l.learn[step]}</div>
+  <div class="row">${step>0?'<button class="sec" id="pv">Zurück</button>':''}<button class="pri" id="nx">${step<l.learn.length-1?'Weiter':'Jetzt üben'}</button></div>`;
+ $('hb').onclick=home;$('nx').onclick=()=>{if(st.step<l.learn.length-1){st.step++;learn()}else practice()};
+ if($('pv'))$('pv').onclick=()=>{st.step--;learn()};scrollTo(0,0);
+}
+
+/* ---------- Aufgaben ---------- */
+function makeTask(){
+ const l=st.l;
+ if(l.id==='vz'){
+  const a=rnd(2,9),b=rnd(2,9),sq=Math.random()<.3,s1=pick(['+','-']),s2=sq?s1:pick(['+','-']);
+  const res=(s1===s2?'+':'-');
+  return{kind:'sign',q:sq?`(${s1==='+'?P:M}${a})²`:`(${sg(s1)}${a}) · (${sg(s2)}${b})`,want:res,val:sq?a*a:a*b,same:s1===s2};
  }
- $('kt').textContent=kc.q;$('ki').value='';$('kfb').className='fb';
+ const f=l.f||rnd(1,3),k=st.hard?rnd(2,5):1,n=rnd(1,9);
+ return{kind:'tpl',f,k,n,needWhich:!l.f};
 }
-$('kf').addEventListener('submit',e=>{
- e.preventDefault();if(kd){knext();return}
- const v=parseInt($('ki').value.replace(/[.\s]/g,''),10);if(isNaN(v)){fbk($('kfb'),'info','Bitte eine Zahl eingeben.');return}
- kt++;
- if(v===kc.v){kd=true;score('kopf',kt===1,kt===1?10:5);fbk($('kfb'),'ok','Richtig! '+kc.s)}
- else{if(kt===1){S.stk=0;save();paint()}fbk($('kfb'),'bad',kt>=2?'Leider nicht. So geht’s: '+kc.s:'Noch nicht. '+kc.h);if(kt>=2)kd=true}
-});
-$('kh').addEventListener('click',()=>{if(!kd)fbk($('kfb'),'info',kc.h)});$('kn').addEventListener('click',knext);
-knext();
-
-/* ---------- Fortschritt ---------- */
-const CAT=[['f1e','1. Formel ausmult.'],['f2e','2. Formel ausmult.'],['f3e','3. Formel ausmult.'],['f1f','1. Formel faktor.'],['f2f','2. Formel faktor.'],['f3f','3. Formel faktor.'],['f1g','Lücken 1. Formel'],['f2g','Lücken 2. Formel'],['f3g','Lücken 3. Formel'],['err','Fehlerjagd'],['kopf','Kopfrechnen']];
-function bars(){
- $('bars').innerHTML=CAT.map(([k,n])=>{const s=S.st[k]||[0,0],pc=s[1]?Math.round(100*s[0]/s[1]):0;
-  return `<div class="bar"><span>${n}</span><i><b style="width:${pc}%;background:${pc>=80?'var(--ok)':pc>=50?'var(--c3)':'var(--c2)'}"></b></i><span>${s[1]?pc+' %':'–'} <small style="color:var(--mute)">(${s[1]})</small></span></div>`}).join('');
+const ax=k=>k===1?'x':k+'x';
+function bin(t){const a=ax(t.k);return t.f===1?`(${a} ${P} ${t.n})²`:t.f===2?`(${a} ${M} ${t.n})²`:`(${a} ${P} ${t.n})(${a} ${M} ${t.n})`}
+function slots(t){
+ const s=[];
+ if(t.k>1)s.push({key:'a',num:t.k*t.k});
+ s.push({txt:'x²'});
+ if(t.f!==3){s.push({key:'s1',sign:t.f===1?'+':'-'},{key:'b',num:2*t.k*t.n},{txt:'x'})}
+ s.push({key:'s2',sign:t.f===3?'-':'+'},{key:'c',num:t.n*t.n});
+ return s;
 }
-$('reset').addEventListener('click',()=>{$('rq').style.display='block'});
-$('rn').addEventListener('click',()=>{$('rq').style.display='none'});
-$('ry').addEventListener('click',()=>{S={pts:0,stk:0,best:0,st:{}};save();paint();bars();$('rq').style.display='none'});
-
-show();
+function practice(){
+ st.t=makeTask();st.tries=0;st.ok=false;
+ const{l,t}=st;head(l.t,'Aufgabe '+(st.task+1)+' von '+N,'<button class="lnk" id="hb">← Übersicht</button>');
+ const dots=`<div class="steps">${Array.from({length:N},(_,k)=>`<i class="${k<st.task?'ok':k===st.task?'on':''}"></i>`).join('')}</div>`;
+ if(t.kind==='sign'){
+  $('view').innerHTML=dots+`<div class="card"><p style="margin:0;font-weight:800;color:var(--mute)">Welches Vorzeichen hat das Ergebnis?</p><div class="task">${t.q} = ?</div>
+   <div class="big2"><button class="pb" data-s="+">+</button><button class="mb" data-s="-">−</button></div><div class="fb" id="fb"></div><div class="row" id="nxr"></div></div>`;
+  $('view').querySelectorAll('.big2 button').forEach(b=>b.onclick=()=>answerSign(b.dataset.s));
+ }else if(t.needWhich&&!t.known){
+  $('view').innerHTML=dots+`<div class="card"><p style="margin:0;font-weight:800;color:var(--mute)">Schritt 1: Welche Formel passt?</p><div class="task">${bin(t)}</div>
+   <div class="which"><button data-f="1">(a + b)²<small>alles plus</small></button><button data-f="2">(a − b)²<small>Mitte minus, hinten plus</small></button><button data-f="3">(a + b)(a − b)<small>keine Mitte, hinten minus</small></button></div><div class="fb" id="fb"></div></div>`;
+  $('view').querySelectorAll('.which button').forEach(b=>b.onclick=()=>{
+   if(+b.dataset.f===t.f){t.known=true;const keep=st.tries;practiceTpl(dots);st.tries=keep}
+   else{st.tries++;b.classList.add('bad');const fb=$('fb');fb.className='fb n';fb.innerHTML='Nicht ganz. Schau auf die Klammer: Steht da ein Quadrat ² – mit Plus oder Minus? Oder sind es zwei Klammern mit verschiedenen Zeichen?'}
+  });
+ }else practiceTpl(dots);
+ if($('hb'))$('hb').onclick=home;scrollTo(0,0);
+}
+function practiceTpl(dots){
+ const t=st.t,sl=slots(t);
+ $('view').innerHTML=dots+`<div class="card"><p style="margin:0;font-weight:800;color:var(--mute)">Fülle die Kästchen aus.</p><div class="task">${bin(t)} =</div>
+  <div class="tpl">${sl.map(s=>s.txt?`<span>${s.txt}</span>`:s.sign?`<button type="button" class="sg" data-k="${s.key}" data-v="" aria-label="Vorzeichen wählen">?</button>`:`<input class="nm" data-k="${s.key}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Zahl">`).join('')}</div>
+  <p class="help">Tippe auf ? für + oder −.</p>
+  <div class="fb" id="fb"></div><div class="row" id="nxr"><button class="sec" id="sol">Lösung zeigen</button><button class="pri" id="chk">Prüfen</button></div>
+  ${st.l.f!==undefined&&st.l.id!=='vz'&&st.task===0?`<label class="toggle"><input type="checkbox" id="hard" ${st.hard?'checked':''}> Schwerer: mit Zahl vor dem x, z. B. (2x + 3)²</label>`:''}</div>`;
+ $('view').querySelectorAll('.sg').forEach(b=>b.onclick=()=>{const v=b.dataset.v==='+'?'-':'+';b.dataset.v=v;b.textContent=v==='+'?'+':'−';b.className='sg '+(v==='+'?'pl':'mi')});
+ $('view').querySelectorAll('.nm').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')check()}));
+ $('chk').onclick=check;$('sol').onclick=()=>reveal();
+ if($('hard'))$('hard').onchange=e=>{st.hard=e.target.checked;practice()};
+ if($('hb'))$('hb').onclick=home;
+}
+function way(t){
+ const a=ax(t.k),A=t.k>1?`(${a})² = ${a} · ${a} = ${t.k*t.k}x²`:'x · x = x²';
+ let h=`<ul class="lines" style="margin:6px 0 0"><li>${A}</li>`;
+ if(t.f!==3)h+=`<li>Mitte: 2 · ${a} · ${t.n} = ${2*t.k*t.n}x</li>`;
+ h+=`<li>Hinten: ${t.n} · ${t.n} = ${t.n*t.n}</li></ul>`;
+ const r=t.f===1?`${t.k>1?t.k*t.k:''}x² ${P} ${2*t.k*t.n}x ${P} ${t.n*t.n}`:t.f===2?`${t.k>1?t.k*t.k:''}x² ${M} ${2*t.k*t.n}x ${P} ${t.n*t.n}`:`${t.k>1?t.k*t.k:''}x² ${M} ${t.n*t.n}`;
+ return h+`<p class="bar">${bin(t)} = ${r}</p>`;
+}
+function check(){
+ if(st.ok)return;const t=st.t,sl=slots(t);let msgs=[],empty=false;
+ sl.forEach(s=>{if(s.txt)return;const el=$('view').querySelector(`[data-k="${s.key}"]`);el.classList.remove('ok','bad');void el.offsetWidth;
+  if(s.sign){if(!el.dataset.v){empty=true;return}
+   if(el.dataset.v===s.sign)el.classList.add('ok');else{el.classList.add('bad');
+    if(s.key==='s1')msgs.push(t.f===1?'Bei (a + b)² ist alles plus – auch die Mitte.':`Die Mitte bekommt das Minus aus der Klammer: ${ax(t.k)} · (−${t.n}) ist minus.`);
+    else msgs.push(t.f===3?`Hinten steht plus mal minus: ${t.n} · (−${t.n}) = −${t.n*t.n}. Verschiedene Zeichen → minus.`:`Hinten steht ein Quadrat – das ist immer plus. ${t.f===2?`(−${t.n}) · (−${t.n}) = +${t.n*t.n}, minus mal minus gibt plus!`:''}`)}}
+  else{const v=el.value.trim();if(v===''){empty=true;return}
+   if(+v===s.num)el.classList.add('ok');else{el.classList.add('bad');
+    if(s.key==='a')msgs.push(`Vorne: (${ax(t.k)})² = ${ax(t.k)} · ${ax(t.k)}. Die ${t.k} wird mit sich selbst malgenommen.`);
+    if(s.key==='b')msgs.push(+v===t.k*t.n?`Fast! Die Mitte gibt es zweimal: 2 · ${ax(t.k)} · ${t.n}.`:`Die Mitte ist 2 · ${ax(t.k)} · ${t.n}.`);
+    if(s.key==='c')msgs.push(+v===2*t.n?`Hinten heißt ${t.n} · ${t.n}, nicht ${t.n} + ${t.n}.`:`Hinten rechnest du ${t.n} · ${t.n}.`)}}
+ });
+ const fb=$('fb');
+ if(empty&&!msgs.length){fb.className='fb n';fb.textContent='Fülle zuerst alle Kästchen aus.';return}
+ if(empty)msgs.push('Ein paar Kästchen sind noch leer.');
+ st.tries++;
+ if(!msgs.length){st.ok=true;if(st.tries===1)st.first++;fb.className='fb y';fb.innerHTML=(st.tries===1?'Super, alles richtig!':'Richtig!')+way(t);nextBtn();}
+ else{fb.className='fb n';fb.innerHTML=msgs.join('<br>')+(st.tries>=2?'<br><small>Du kannst dir auch die Lösung zeigen lassen.</small>':'');}
+}
+function reveal(){
+ if(st.ok)return;const t=st.t;st.ok=true;
+ slots(t).forEach(s=>{if(s.txt)return;const el=$('view').querySelector(`[data-k="${s.key}"]`);
+  if(s.sign){el.dataset.v=s.sign;el.textContent=s.sign==='+'?'+':'−';el.className='sg '+(s.sign==='+'?'pl':'mi')}else el.value=s.num;});
+ const fb=$('fb');fb.className='fb y';fb.innerHTML='So geht’s:'+way(t);nextBtn();
+}
+function answerSign(s){
+ if(st.ok)return;const t=st.t,fb=$('fb');st.tries++;
+ const why=t.same?'Gleiche Zeichen → plus.':'Verschiedene Zeichen → minus.';
+ const res=`<p class="bar">${t.q} = ${sg(t.want)}${t.val}</p>`;
+ if(s===t.want){st.ok=true;if(st.tries===1)st.first++;fb.className='fb y';fb.innerHTML='Richtig! '+why+res;nextBtn()}
+ else{fb.className='fb n';fb.innerHTML='Nicht ganz. Sind die Vorzeichen gleich oder verschieden? '+why+res;st.ok=true;nextBtn()}
+}
+function nextBtn(){
+ $('nxr').innerHTML=`<button class="pri" id="go">${st.task<N-1?'Nächste Aufgabe':'Fertig'}</button>`;
+ $('go').onclick=()=>{st.task++;if(st.task<N)practice();else finish()};$('go').focus();
+}
+function finish(){
+ const l=st.l;done[l.id]=1;save();const i=st.i,nx=L[i+1];
+ head(l.t,'Geschafft!','<button class="lnk" id="hb">← Übersicht</button>');
+ const stars=st.first>=N?3:st.first>=N-2?2:1;
+ $('view').innerHTML=`<div class="card" style="text-align:center"><div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h2>Lektion geschafft!</h2><p>${st.first} von ${N} Aufgaben beim ersten Versuch richtig.</p>
+  <div class="row"><button class="sec" id="again">Nochmal üben</button>${nx?`<button class="pri" id="nxt">Weiter: ${nx.t}</button>`:'<button class="pri" id="hm">Zur Übersicht</button>'}</div></div>`;
+ $('hb').onclick=home;$('again').onclick=()=>{st.task=0;st.first=0;practice()};
+ if($('nxt'))$('nxt').onclick=()=>start(i+1);if($('hm'))$('hm').onclick=home;scrollTo(0,0);
+}
+home();
 }
 </script>
 </body>
