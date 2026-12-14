@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Unsere Apps">
+<meta name="robots" content="noindex, nofollow">
+<title>Unsere Apps</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10122a);--ink:light-dark(#1b1f3b,#eceefe);--mute:light-dark(#5b6080,#a9adcf);--card:light-dark(#f3f4fb,#1b1e3d);--hd:light-dark(#2b2f77,#1d2160)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{background:var(--hd);color:#fff;padding:28px 0 26px}
+h1{font:600 clamp(32px,6vw,52px)/1.05 Fredoka,sans-serif;margin:0 0 6px}
+h2{font:600 clamp(24px,4vw,32px)/1.1 Fredoka,sans-serif;margin:28px 0 14px}
+header p{margin:0;opacity:.8}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;font-weight:800}
+.crumb:empty{display:none}
+.crumb a{color:#fff;opacity:.8;text-decoration:none;padding:6px 0}
+a:focus-visible{outline:3px solid #f2a900;outline-offset:3px;border-radius:8px}
+@media(min-width:900px){header{padding:52px 0 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav class="crumb" id="crumb"></nav><h1 id="ttl">Unsere Apps</h1><p id="sub">Kleine Helfer zum Lernen und für den Alltag.</p></div></header>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+a.tile{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/3;border-radius:22px;padding:16px 18px;color:#fff;text-decoration:none;transition:transform .15s}
+a.tile:hover{transform:translateY(-3px)}
+.tile b{font:600 clamp(44px,9vw,76px)/1 Fredoka,sans-serif}
+.tile span{font-weight:800;font-size:clamp(15px,2.4vw,19px)}
+.tile small{display:block;font-weight:700;opacity:.9;font-size:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+a.app{display:flex;gap:14px;align-items:center;background:var(--card);color:var(--ink);text-decoration:none;border-radius:18px;padding:18px;min-height:104px;transition:transform .15s}
+a.app:hover{transform:translateY(-2px)}
+.ic{flex:none;width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font:600 24px Fredoka,sans-serif;color:#fff}
+a.app b{display:block;font:600 21px Fredoka,sans-serif}a.app span{color:var(--mute);font-size:15px}
+.empty{background:var(--card);border-radius:18px;padding:28px 20px;text-align:center;color:var(--mute);font-weight:600}
+.empty b{display:block;font:600 22px Fredoka,sans-serif;color:var(--ink);margin-bottom:4px}
+.back{display:inline-block;margin-top:24px;font-weight:800;color:var(--ink);padding:10px 0}
+footer{color:var(--mute);font-size:14px;padding-top:36px;padding-bottom:32px}
+</style>
+<main class="wrap" id="view"></main>
+<footer class="wrap">Tipp fürs iPad: In Safari auf „Teilen“ → „Zum Home-Bildschirm“, dann sind die Apps immer mit einem Tipp erreichbar.</footer>
+
+<script>
+{
+/* ===== Hier pflegen =====
+   Neue Kategorie: Eintrag in CATS. Neue App: Datei in den passenden Ordner legen
+   (z. B. apps/schule/klasse-5/) und eine Zeile in APPS ergänzen. */
+const CATS=[
+ {id:'schule',name:'Schule',subs:[
+  {id:'klasse-5',name:'Klasse 5',n:'5',color:'#e8505b'},
+  {id:'klasse-6',name:'Klasse 6',n:'6',color:'#e0701f'},
+  {id:'klasse-7',name:'Klasse 7',n:'7',color:'#b8860b'},
+  {id:'klasse-8',name:'Klasse 8',n:'8',color:'#3949ab'},
+  {id:'klasse-9',name:'Klasse 9',n:'9',color:'#7a3fb0'},
+  {id:'klasse-10',name:'Klasse 10',n:'10',color:'#0f7c8c'}
+ ]}
+];
+const APPS=[
+ {sub:'klasse-5',fach:'Erdkunde',file:'apps/schule/klasse-5/globus.html',name:'Globus-Trainer',text:'Kontinente, Ozeane, Gradnetz – mit Quiz',icon:'90°',color:'#1767b0'},
+ {sub:'klasse-8',fach:'Mathe',file:'apps/schule/klasse-8/binomische-formeln.html',name:'Binomische Formeln',text:'Verstehen, üben, Fehler finden',icon:'a²',color:'#3949ab'}
+];
+/* ======================== */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const count=id=>APPS.filter(a=>a.sub===id).length;
+const label=n=>n===0?'noch leer':n===1?'1 App':n+' Apps';
+
+function home(){
+ $('crumb').innerHTML='';$('ttl').textContent='Unsere Apps';$('sub').textContent='Kleine Helfer zum Lernen und für den Alltag.';
+ return CATS.map(c=>`<h2>${esc(c.name)}</h2><div class="tiles">`+c.subs.map(s=>
+  `<a class="tile" href="#${esc(s.id)}" style="background:${esc(s.color)}"><span>Klasse</span><b>${esc(s.n)}</b><small>${label(count(s.id))}</small></a>`
+ ).join('')+'</div>').join('');
+}
+function sub(c,s){
+ $('crumb').innerHTML=`<a href="#">← Start</a><span aria-hidden="true" style="opacity:.6">·</span><span style="opacity:.8">${esc(c.name)}</span>`;
+ $('ttl').textContent=s.name;
+ const list=APPS.filter(a=>a.sub===s.id);
+ $('sub').textContent=list.length?label(list.length):'Hier gibt es noch keine Apps.';
+ if(!list.length)return '<div class="empty" style="margin-top:28px"><b>Hier ist noch nichts.</b>Sobald es eine App für diese Klasse gibt, taucht sie hier auf.</div><a class="back" href="#">← Zurück zur Übersicht</a>';
+ const faecher=[...new Set(list.map(a=>a.fach))];
+ return faecher.map(f=>`<h2>${esc(f)}</h2><div class="list">`+list.filter(a=>a.fach===f).map(a=>
+  `<a class="app" href="${esc(a.file)}"><div class="ic" style="background:${esc(a.color)}">${esc(a.icon)}</div><div><b>${esc(a.name)}</b><span>${esc(a.text)}</span></div></a>`
+ ).join('')+'</div>').join('')+'<a class="back" href="#">← Zurück zur Übersicht</a>';
+}
+function route(){
+ const h=location.hash.slice(1);let html=null;
+ for(const c of CATS)for(const s of c.subs)if(s.id===h)html=sub(c,s);
+ $('view').innerHTML=html||home();
+ document.title=html?$('ttl').textContent+' · Unsere Apps':'Unsere Apps';
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

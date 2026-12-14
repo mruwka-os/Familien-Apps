@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Globus">
+<title>Globus-Trainer Erdkunde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: freundlich, klar, ermutigend – für eine Fünftklässlerin
+   IDEA: ein echter Schulglobus mit rotem Äquator und Nullmeridian
+   PICTURE: der große, drehbare Globus selbst
+   COLOUR and TYPE: tiefes Ozeanblau, Atlas-Farben der Kontinente, Signalrot für die Hauptlinien; Baloo 2 + Nunito
+   LAYOUT: iPad quer – Globus links, Infotafel rechts; hochkant gestapelt */
+:root{color-scheme:light dark;--bg:light-dark(#e6f2fb,#06162a);--ink:light-dark(#0c2a46,#e4f0fa);--soft:light-dark(#4b6580,#9db4ca);--card:light-dark(#fff,#0e2742);--line:light-dark(#cfe0ee,#1d3a5c);--ocean:#1767b0;--red:#ff4b2b;--ok:#1f9d55;--bad:#d9381e;--chip:light-dark(#eef5fb,#132f4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+header{display:flex;align-items:center;gap:20px;padding:12px max(2.5vw,14px);background:var(--ocean);color:#fff;flex-wrap:wrap}
+header h1{font-size:30px;font-weight:800;margin-right:auto}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:0;border-radius:999px;padding:10px 22px;min-height:48px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:18px}
+nav button[aria-selected=true]{background:#fff;color:var(--ocean)}
+.view{display:none;padding:18px max(2.5vw,14px) 28px}
+.view.on{display:block}
+/* Globus-Ansicht */
+.gl{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;height:calc(100dvh - 72px - 46px)}
+.box{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,light-dark(#ffffff,#10294a) 0,transparent 70%);border-radius:28px;min-height:420px}
+.box svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
+.zoom button,.rbtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:26px;font-weight:800}
+.hint{pointer-events:none;position:absolute;left:16px;bottom:14px;font-size:14px;color:var(--soft);max-width:60%}
+aside{display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding-bottom:6px}
+.card{background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 1px 0 var(--line),0 6px 20px rgba(12,42,70,.07)}
+.card h3{font-size:20px;margin-bottom:10px}
+.info .nm{display:flex;align-items:center;gap:10px;font-family:"Baloo 2";font-size:28px;font-weight:800;line-height:1.1}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.15)}
+.info .kind{font-size:14px;font-weight:800;color:var(--soft);margin:2px 0 10px}
+.coord{font-family:"Baloo 2";font-size:34px;font-weight:800;color:var(--red);white-space:nowrap;line-height:1}
+.info p{margin:8px 0 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ocean);background:var(--ocean);color:#fff}
+.chip .dot{width:14px;height:14px}
+/* Wissen */
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1300px;margin:0 auto}
+.wg .card h2{font-size:26px;margin-bottom:8px}
+.wg .card p{margin:6px 0;font-size:17px}
+.merk{background:light-dark(#fff1ec,#3a1a14);border-left:0;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:16px}
+.merk b{color:var(--red)}
+.wide{grid-column:span 2}
+.dia{display:block;width:100%;max-width:260px;height:auto;margin:6px auto}
+.bars{display:grid;gap:7px;margin-top:8px}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:16px}
+.bar i{display:block;height:20px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(12,42,70,.25)}
+.bar span:last-child{text-align:right;white-space:nowrap;font-weight:700}
+/* Quiz */
+.qz{display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:20px;height:calc(100dvh - 72px - 46px)}
+.qside{display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.prog{display:flex;gap:6px}
+.prog i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.prog i.r{background:var(--ok)}.prog i.f{background:var(--bad)}.prog i.c{background:var(--ocean)}
+.qtext{font-family:"Baloo 2";font-size:30px;font-weight:800;line-height:1.15}
+.opts{display:grid;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:14px 18px;min-height:62px;text-align:left;font-weight:800;font-size:20px}
+.opt.r{border-color:var(--ok);background:light-dark(#e3f7ea,#0f3a22)}
+.opt.f{border-color:var(--bad);background:light-dark(#fde7e2,#3d1510)}
+.opt:disabled{cursor:default}
+.fb{font-size:17px}.fb b{font-size:22px;font-family:"Baloo 2"}
+.big{border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:22px;padding:14px 30px;min-height:60px}
+.big.alt{background:var(--ocean)}
+.score{font-family:"Baloo 2";font-size:72px;font-weight:800;color:var(--ocean);line-height:1}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none!important}}
+@keyframes pulse{0%{r:9;opacity:.9}100%{r:26;opacity:0}}
+.pulse{animation:pulse 1.4s ease-out infinite}
+@media (max-width:1100px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}.qz{grid-template-columns:minmax(0,1fr) 420px}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1100px){.gl,.qz{grid-template-columns:minmax(0,1fr);height:auto}.box{height:min(60vh,94vw)}}
+@media (max-width:900px){.wide{grid-column:auto}}
+@media (max-width:600px){.wg{grid-template-columns:minmax(0,1fr)}header h1{font-size:24px}nav button{padding:8px 14px;font-size:16px}.bar{grid-template-columns:100px minmax(0,1fr) 80px;font-size:14px}.qtext{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <a href="../../../index.html#klasse-5" style="color:#fff;font-weight:800;text-decoration:none;opacity:.85;padding:8px 0">← Klasse 5</a>
+  <h1>Globus-Trainer</h1>
+  <nav role="tablist">
+    <button role="tab" data-v="globus" aria-selected="true">Globus entdecken</button>
+    <button role="tab" data-v="wissen" aria-selected="false">Wissen</button>
+    <button role="tab" data-v="quiz" aria-selected="false">Quiz</button>
+  </nav>
+</header>
+
+<section class="view on" id="v-globus">
+  <div class="gl">
+    <div class="box"><svg id="g1"></svg>
+      <div class="hint">Mit dem Finger drehen · mit zwei Fingern zoomen · tippen = Ort bestimmen · Punkt nochmal antippen = weg</div>
+      <div class="zoom"><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button></div>
+    </div>
+    <aside>
+      <div class="card info" id="info"></div>
+      <div class="card"><h3>Springe zu …</h3><div class="chips" id="jump"></div></div>
+      <div class="card"><h3>Was soll der Globus zeigen?</h3><div class="chips" id="layers"></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="view" id="v-wissen"><div class="wg" id="wissen"></div></section>
+
+<section class="view" id="v-quiz">
+  <div class="qz">
+    <div class="box"><svg id="g2"></svg>
+      <div class="zoom"><button id="qzin" aria-label="Hineinzoomen">+</button><button id="qzout" aria-label="Herauszoomen">−</button></div>
+    </div>
+    <div class="qside card" id="qside"></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const C={
+ AS:{n:'Asien',c:'#6cc26a',l:[90,50],a:44.6,f:'Der größte Kontinent. Hier lebt mehr als die Hälfte aller Menschen.'},
+ AF:{n:'Afrika',c:'#d79a55',l:[20,6],a:30.3,f:'Der Äquator und der Nullmeridian laufen beide durch Afrika.'},
+ NA:{n:'Nordamerika',c:'#f6a23a',l:[-102,47],a:24.7,f:'Auch Grönland, die größte Insel der Welt, gehört zu Nordamerika.'},
+ SA:{n:'Südamerika',c:'#ef6b6b',l:[-60,-14],a:17.8,f:'Hier fließt der Amazonas durch den größten Regenwald der Erde.'},
+ AN:{n:'Antarktika',c:'#f2f6fb',l:[30,-80],a:14.2,f:'Fast ganz mit dickem Eis bedeckt. Hier liegt der Südpol.'},
+ EU:{n:'Europa',c:'#f5d33f',l:[16,52],a:10.2,f:'Hier liegt Deutschland. Die Grenze zu Asien bildet unter anderem das Uralgebirge.'},
+ OC:{n:'Australien',c:'#b18ae0',l:[134,-25],a:8.5,f:'Der kleinste Kontinent (mit den Inseln Ozeaniens). Er liegt ganz auf der Süd- und Osthalbkugel.'}};
+const O={
+ PA:{n:'Pazifischer Ozean',s:'Pazifik',l:[[-145,8],[170,22]],a:166,f:'Der größte und tiefste Ozean – größer als alle Landflächen der Erde zusammen.'},
+ AT:{n:'Atlantischer Ozean',s:'Atlantik',l:[[-40,30],[-18,-22]],a:106,f:'Er trennt Europa und Afrika von Amerika.'},
+ IN:{n:'Indischer Ozean',s:'Indik',l:[[76,-20]],a:74,f:'Er liegt zwischen Afrika, Asien, Australien und der Antarktis.'},
+ SO:{n:'Südpolarmeer',s:'Südlicher Ozean',l:[[-100,-64],[90,-61]],a:22,f:'Es fließt rund um die Antarktis.'},
+ AR:{n:'Arktischer Ozean',s:'Nordpolarmeer',l:[[-35,79]],a:14,f:'Der kleinste Ozean. Am Nordpol schwimmt nur Meereis – darunter ist kein Land.'}};
+const CK=Object.keys(C),OK=Object.keys(O);
+function ocean(lon,lat){
+ if(lat>=66)return'AR';if(lat<=-60)return'SO';
+ if(lat>36&&lat<47.5&&lon>46&&lon<55.5)return'CS';
+ if(lat<=30&&((lon>=20&&lon<100)||(lon>=100&&lon<142&&lat<-5)||(lon>=142&&lon<147&&lat<-38)))return'IN';
+ if(lat<8){if(lon>=-70&&lon<20)return'AT'}
+ else if(lat<20){const b=lat<15?-80-(lat-8)*12/7:-92-(lat-15)*13/5;if(lon>=b&&lon<45)return'AT'}
+ else if(lon>=-100&&lon<45)return'AT';
+ return'PA'}
+const fLat=v=>{const r=Math.round(Math.abs(v));return r===0?'0°':r+'° '+(v>0?'N':'S')};
+const fLon=v=>{const r=Math.round(Math.abs(v));return r===0?'0°':r===180?'180°':r+'° '+(v>0?'O':'W')};
+const rng=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(x);return o};
+const GRID={type:'MultiLineString',coordinates:[...rng(-180,165,15).map(lo=>rng(-90,90,5).map(la=>[lo,la])),...[-75,-60,-45,-30,-15,15,30,45,60,75].map(la=>rng(-180,180,4).map(lo=>[lo,la]))]};
+const par=la=>({type:'LineString',coordinates:rng(-180,180,3).map(lo=>[lo,la])});
+const EQ=par(0),PM={type:'LineString',coordinates:rng(-90,90,5).map(la=>[0,la])};
+const EXTRA=[[23.44,'Nördlicher Wendekreis'],[-23.44,'Südlicher Wendekreis'],[66.56,'Nördlicher Polarkreis'],[-66.56,'Südlicher Polarkreis']];
+let LAND=null;
+const EUBOX={type:'Polygon',coordinates:[[[20,38],[20,85],[69,85],[66,69],[60,65],[59,58],[59,51],[52,47],[50,44],[48,41.5],[40,41],[20,38]]]};
+const contAt=p=>{for(const f of LAND)if(d3.geoContains(f.g,p))return f.k==='RU'?(d3.geoContains(EUBOX,p)?'EU':'AS'):f.k;return null};
+
+function Globe(svg,opt){
+ const s=d3.select(svg),id=svg.id;
+ const proj=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(proj);
+ let lands=null,W=0,H=0,R=0,rot=[-10,-28],zoom=1,hl=null,mark=null,anim=0,raf=0;
+ const L=Object.assign({grid:true,lines:true,deg:true,cn:true,on:true,poles:true,extra:false},opt.layers||{});
+ s.html(`<defs><radialGradient id="${id}o" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#3f97dd"/><stop offset=".7" stop-color="#1767b0"/><stop offset="1" stop-color="#0c3f78"/></radialGradient>
+ <radialGradient id="${id}s" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#001" stop-opacity=".35"/></radialGradient><clipPath id="${id}eu"><path class="eubox"/></clipPath></defs>
+ <circle class="sea" fill="url(#${id}o)"/><path class="grid" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+ <g class="land" stroke-width=".8"></g>
+ <g class="ex">${EXTRA.map(()=>`<path fill="none" stroke="#ffd23f" stroke-width="2" stroke-dasharray="7 6"/>`).join('')}</g>
+ <path class="eq" fill="none" stroke="#ff4b2b" stroke-width="3.5"/><path class="pm" fill="none" stroke="#ff4b2b" stroke-width="3.5"/>
+ <circle class="shade" fill="url(#${id}s)" pointer-events="none"/>
+ <g class="lab" font-family="Nunito,sans-serif" pointer-events="none"></g>
+ <g class="mk" pointer-events="none"><circle class="pulse" r="9" fill="none" stroke="#ff4b2b" stroke-width="4"/><circle r="8" fill="#ff4b2b" stroke="#fff" stroke-width="3"/></g>`);
+ const sea=s.select('.sea'),shade=s.select('.shade'),grid=s.select('.grid'),eq=s.select('.eq'),pm=s.select('.pm'),lab=s.select('.lab'),mk=s.select('.mk'),landG=svg.querySelector('.land'),eubox=s.select('.eubox'),exs=s.selectAll('.ex path');
+ const vis=p=>d3.geoDistance(p,[-rot[0],-rot[1]])<1.48;
+ const T=(p,t,cls,m=1.48)=>{if(d3.geoDistance(p,[-rot[0],-rot[1]])>m)return'';const [x,y]=proj(p);return`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" ${cls}>${t}</text>`};
+ function draw(){
+  raf=0;if(!W||!LAND)return;
+  proj.scale(R*zoom).translate([W/2,H/2]).rotate([rot[0],rot[1]]);
+  sea.attr('cx',W/2).attr('cy',H/2).attr('r',R*zoom);shade.attr('cx',W/2).attr('cy',H/2).attr('r',R*zoom);
+  grid.attr('d',L.grid?path(GRID):null);
+  if(!lands){landG.innerHTML=LAND.map((f,i)=>f.k==='RU'?`<path data-i="${i}" data-k="AS"/><path data-i="${i}" data-k="EU" clip-path="url(#${id}eu)"/>`:`<path data-i="${i}" data-k="${f.k}"/>`).join('');lands=[...landG.children]}
+  eubox.attr('d',path(EUBOX)||'');
+  for(const el of lands){const k=el.dataset.k,c=hl&&hl!==k?'#a9bccd':C[k].c;el.setAttribute('d',path(LAND[el.dataset.i].g)||'');el.setAttribute('fill',c);el.setAttribute('stroke',c)}
+  eq.attr('d',L.lines?path(EQ):null);pm.attr('d',L.lines?path(PM):null);
+  exs.each(function(d,i){this.setAttribute('d',(L.extra&&path(par(EXTRA[i][0])))||'')});
+  const st='stroke-linejoin="round" paint-order="stroke"';let h='';const cl=-rot[0],ca=-rot[1];
+  if(L.cn)for(const k of CK)h+=T(C[k].l,C[k].n,`text-anchor="middle" font-size="${Math.round(17+3*Math.min(zoom,2))}" font-weight="800" fill="#0c2a46" stroke="#fff" stroke-width="4" ${st}`,1.3);
+  if(L.on)for(const k of OK)for(const p of O[k].l)h+=T(p,O[k].n,`text-anchor="middle" font-size="15" font-style="italic" font-weight="700" fill="#eaf5ff" stroke="#0c3f78" stroke-width="3" ${st}`,1.3);
+  if(L.deg){const dl=`font-size="13" font-weight="800" fill="#fff" stroke="#0c3f78" stroke-width="3" ${st}`;
+   for(const la of[-60,-30,30,60])h+=T([cl-38,la],fLat(la),`text-anchor="middle" ${dl}`);
+   for(const lo of rng(-150,180,30))h+=T([lo,-3.5],fLon(lo),`text-anchor="middle" dominant-baseline="hanging" ${dl}`);
+   h+=T([cl+22,1.5],'Äquator 0°',`text-anchor="middle" ${dl} fill="#ffd9d0"`);
+   h+=T([0.8,Math.max(-70,Math.min(70,ca+14))],'Nullmeridian 0°',`${dl} fill="#ffd9d0"`)}
+  if(L.extra)for(const [la,n] of EXTRA)h+=T([cl+65,la+1],n+' ('+String(Math.abs(la)).replace('.',',')+'° '+(la>0?'N':'S')+')',`text-anchor="middle" font-size="12" font-weight="800" fill="#ffe680" stroke="#0c3f78" stroke-width="3" ${st}`);
+  if(L.poles)for(const [p,n] of[[[0,90],'Nordpol'],[[0,-90],'Südpol']])if(vis(p)){const [x,y]=proj(p);h+=`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#ff4b2b" stroke-width="3"/><text x="${x+11}" y="${y+5}" font-size="16" font-weight="800" fill="#0c2a46" stroke="#fff" stroke-width="4" ${st}>${n}</text>`}
+  lab.html(h);
+  if(mark&&vis(mark)){const [x,y]=proj(mark);mk.attr('transform',`translate(${x},${y})`).style('display',null)}else mk.style('display','none');
+ }
+ const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ const ro=new ResizeObserver(()=>{W=svg.clientWidth;H=svg.clientHeight;R=Math.min(W,H)/2-14;req()});ro.observe(svg);
+ // Drehen, Zoomen, Tippen
+ const P=new Map();let st0=null,moved=0,pinch=null;
+ const xy=e=>{const r=svg.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ svg.addEventListener('pointerdown',e=>{svg.setPointerCapture(e.pointerId);const q=xy(e);P.set(e.pointerId,q);cancelAnimationFrame(anim);
+  if(P.size===1){st0={t:Date.now()};moved=0}
+  if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:zoom};moved=99}});
+ svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),n=xy(e);P.set(e.pointerId,n);
+  if(P.size===2&&pinch){const [a,b]=[...P.values()];zoom=Math.max(.8,Math.min(4,pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d));req();return}
+  const dx=n[0]-o[0],dy=n[1]-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved<6)return;
+  const k=57.3/(R*zoom);rot[0]+=dx*k;rot[1]=Math.max(-90,Math.min(90,rot[1]-dy*k));req()});
+ const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2)pinch=null;
+  if(P.size===0&&st0&&moved<6&&Date.now()-st0.t<600&&opt.onTap){const [x,y]=xy(e),p=proj.invert([x,y]);
+   const near=mark&&vis(mark)&&Math.hypot(...proj(mark).map((v,i)=>v-[x,y][i]))<28;
+   opt.onTap(near||!p||Math.hypot(x-W/2,y-H/2)>R*zoom?null:p)}};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ return{draw:req,
+  layers(o){Object.assign(L,o);req()},L,
+  marker(p){mark=p;req()},highlight(k){hl=k;req()},
+  zoomBy(f){this.go(null,Math.max(.8,Math.min(4,zoom*f)))},
+  go(p,z,dur=900){cancelAnimationFrame(anim);const r0=rot.slice(),z0=zoom;let r1=p?[-p[0],-p[1]]:r0.slice();
+   r1[0]=r0[0]+((((r1[0]-r0[0])%360)+540)%360-180);const z1=z??zoom,t0=performance.now();
+   const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const step=t=>{let u=red?1:Math.min(1,(t-t0)/dur);u=d3.easeCubicInOut(u);rot=[r0[0]+(r1[0]-r0[0])*u,r0[1]+(r1[1]-r0[1])*u];zoom=z0+(z1-z0)*u;draw();if(u<1)anim=requestAnimationFrame(step)};
+   anim=requestAnimationFrame(step)}};
+}
+
+/* ---------- Globus entdecken ---------- */
+const info=$('#info');
+function showInfo(p){
+ if(!p){G1.marker(null);info.innerHTML=`<div class="nm">Tippe auf den Globus!</div><p>Du siehst dann, welcher Kontinent oder Ozean das ist – und seine genaue Lage im Gradnetz.</p><p style="color:var(--soft)">Tipp: Die roten Linien sind der <b>Äquator</b> und der <b>Nullmeridian</b>.</p>`;return}
+ const [lo,la]=p;let k=contAt(p),nm,kind,col,f;
+ if(k){nm=C[k].n;kind='Kontinent';col=C[k].c;f=C[k].f;G1.highlight(k);setTimeout(()=>G1.highlight(null),1400)}
+ else{const o=ocean(lo,la);if(o==='CS'){nm='Kaspisches Meer';kind='Binnensee';col='#1767b0';f='Trotz seines Namens ist es kein Ozean, sondern der größte See der Erde.'}
+  else{nm=O[o].n;kind='Ozean · auch '+O[o].s;col='#1767b0';f=O[o].f}}
+ const hN=la>0?'Nordhalbkugel':la<0?'Südhalbkugel':'genau auf dem Äquator',hO=lo>0?'Osthalbkugel':lo<0?'Westhalbkugel':'genau auf dem Nullmeridian';
+ info.innerHTML=`<div class="nm"><span class="dot" style="background:${col}"></span>${nm}</div><div class="kind">${kind}</div>
+ <div class="coord">${fLat(la)} · ${fLon(lo)}</div><p style="font-size:14px;color:var(--soft);margin-top:4px">zuerst die Breite (N/S), dann die Länge (O/W)</p>
+ <p><b>${hN}</b> und <b>${hO}</b></p><p>${f}</p><button class="chip" id="clr" style="margin-top:12px">Punkt entfernen</button>`;
+ $('#clr').onclick=()=>showInfo(null);
+ G1.marker(p)}
+const G1=Globe($('#g1'),{onTap:showInfo});
+$('#zin').onclick=()=>G1.zoomBy(1.35);$('#zout').onclick=()=>G1.zoomBy(1/1.35);
+const JUMP=[['Nordpol',[0,90],null],['Südpol',[0,-90],null],['Äquator + Nullmeridian',[0,0],null],['Deutschland',[10,51],null],...CK.map(k=>[C[k].n,C[k].l,C[k].c])];
+$('#jump').innerHTML=JUMP.map((j,i)=>`<button class="chip" data-j="${i}">${j[2]?`<span class="dot" style="background:${j[2]}"></span>`:''}${j[0]}</button>`).join('');
+$('#jump').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=JUMP[b.dataset.j];G1.go(j[1],j[0]==='Deutschland'?2.2:j[2]?1.1:1);
+ if(j[0]==='Deutschland')setTimeout(()=>showInfo([10.4,51.2]),950);else if(j[2])G1.highlight(CK.find(k=>C[k].n===j[0])),setTimeout(()=>G1.highlight(null),1800)};
+const LAY=[['grid','Gradnetz'],['lines','Äquator & Nullmeridian'],['deg','Gradzahlen'],['cn','Namen der Kontinente'],['on','Namen der Ozeane'],['poles','Pole'],['extra','Wendekreise & Polarkreise']];
+function renderLay(){$('#layers').innerHTML=LAY.map(([k,n])=>`<button class="chip" data-l="${k}" aria-pressed="${G1.L[k]}">${n}</button>`).join('')}
+$('#layers').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;G1.layers({[b.dataset.l]:!G1.L[b.dataset.l]});renderLay()};
+renderLay();showInfo(null);
+
+/* ---------- Wissen ---------- */
+const disc=(inner)=>`<svg class="dia" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="96" fill="#1767b0"/>${inner}<circle cx="110" cy="110" r="96" fill="none" stroke="#0c3f78" stroke-width="3"/></svg>`;
+const latD=disc([-60,-30,30,60].map(a=>{const y=110-96*Math.sin(a*Math.PI/180),w=96*Math.cos(a*Math.PI/180);return`<ellipse cx="110" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="${(w*.16).toFixed(1)}" fill="none" stroke="#fff" stroke-width="2.5"/><text x="${(110+w+4).toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="12" font-weight="800" style="fill:var(--ink)">${fLat(a)}</text>`}).join('')+`<ellipse cx="110" cy="110" rx="96" ry="15" fill="none" stroke="#ff4b2b" stroke-width="4"/><text x="110" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Äquator 0°</text>`).replace('viewBox="0 0 220 220"','viewBox="0 0 260 220"');
+const lonD=disc([60,30].map(a=>`<ellipse cx="110" cy="110" rx="${(96*Math.sin(a*Math.PI/180)).toFixed(1)}" ry="96" fill="none" stroke="#fff" stroke-width="2.5"/>`).join('')+`<line x1="110" y1="14" x2="110" y2="206" stroke="#ff4b2b" stroke-width="4"/><text x="114" y="60" font-size="12" font-weight="800" fill="#fff">Nullmeridian</text><text x="48" y="140" font-size="12" font-weight="800" fill="#fff">W</text><text x="164" y="140" font-size="12" font-weight="800" fill="#fff">O</text><circle cx="110" cy="14" r="5" fill="#fff"/><circle cx="110" cy="206" r="5" fill="#fff"/>`);
+const bars=(arr,max)=>`<div class="bars">${arr.map(([n,a,c])=>`<div class="bar"><span>${n}</span><i style="width:${(a/max*100).toFixed(1)}%;background:${c}"></i><span>${String(a).replace('.',',')} Mio. km²</span></div>`).join('')}</div>`;
+const W=[
+ ['Der Globus','<p>Ein Globus ist ein <b>verkleinertes Modell der Erde</b>. Weil er rund ist wie die Erde, zeigt er Formen und Größen der Länder richtig – auf einer flachen Karte werden sie immer etwas verzerrt.</p><p>Die Erde dreht sich um ihre <b>Erdachse</b>. Die Achse geht durch den Nordpol und den Südpol. Einmal um die Erde am Äquator sind es etwa <b>40.000 km</b>.</p>',''],
+ ['Die Pole','<p>Der <b>Nordpol</b> (90° N) ist der nördlichste Punkt der Erde. Er liegt mitten im Arktischen Ozean (Nordpolarmeer) – dort gibt es kein Land, nur Meereis.</p><p>Der <b>Südpol</b> (90° S) liegt auf dem Kontinent <b>Antarktika</b>, unter fast 3 km dickem Eis.</p>','<div class="merk"><b>Merke:</b> An den Polen treffen sich alle Längenkreise.</div>'],
+ ['Der Äquator','<p>Der Äquator ist der <b>längste Breitenkreis</b> (0°). Er liegt genau in der Mitte zwischen den Polen.</p><p>Er teilt die Erde in die <b>Nordhalbkugel</b> und die <b>Südhalbkugel</b>.</p>','<div class="merk"><b>Merke:</b> Der Äquator läuft durch Südamerika, Afrika und Inseln Asiens.</div>'],
+ ['Breitenkreise',latD+'<p>Breitenkreise laufen <b>rund um die Erde, parallel zum Äquator</b> – wie Gürtel. Zu den Polen hin werden sie immer <b>kleiner</b>.</p><p>Man zählt vom Äquator aus: <b>0° bis 90° nach Norden (N)</b> und <b>0° bis 90° nach Süden (S)</b>.</p>','<div class="merk"><b>Eselsbrücke:</b> Breitenkreise liegen übereinander wie die Sprossen einer Leiter.</div>'],
+ ['Längenkreise (Meridiane)',lonD+'<p>Längenkreise laufen <b>vom Nordpol zum Südpol</b>. Sie sind alle <b>gleich lang</b> – wie die Schnitze einer Orange.</p><p>Man zählt vom Nullmeridian aus: <b>0° bis 180° nach Osten (O)</b> und <b>0° bis 180° nach Westen (W)</b>. 180° O und 180° W sind dieselbe Linie.</p>',''],
+ ['Der Nullmeridian','<p>Der Nullmeridian (0°) ist der Längenkreis, bei dem man mit dem Zählen beginnt. Er läuft durch die Sternwarte von <b>Greenwich in London</b>. Das wurde 1884 so festgelegt.</p><p>Zusammen mit dem 180. Längenkreis teilt er die Erde in die <b>Westhalbkugel</b> und die <b>Osthalbkugel</b>.</p>','<div class="merk"><b>Merke:</b> Der Nullmeridian läuft durch Europa, Afrika und Antarktika.</div>'],
+ ['Das Gradnetz – Lage bestimmen','<p>Breiten- und Längenkreise bilden zusammen das <b>Gradnetz</b>. Damit kann man jeden Ort der Erde genau finden – wie bei „Schiffe versenken“.</p><p><b>1.</b> Liegt der Ort nördlich (N) oder südlich (S) vom Äquator? Auf welchem Breitenkreis?<br><b>2.</b> Liegt er östlich (O) oder westlich (W) vom Nullmeridian? Auf welchem Längenkreis?<br><b>3.</b> Aufschreiben: <b>zuerst die Breite, dann die Länge.</b></p><p>Beispiel: <b>Berlin liegt bei etwa 52° N, 13° O</b> – also 52° nördliche Breite und 13° östliche Länge.</p>','<div class="merk"><b>Probier es aus:</b> Im Globus auf einen Ort tippen und die Lage ablesen.</div>','wide'],
+ ['Die 7 Kontinente','<p>Kontinente sind die großen Landmassen der Erde. Von groß nach klein (Fläche ungefähr):</p>'+bars(CK.map(k=>[C[k].n,C[k].a,C[k].c]),44.6),'<div class="merk"><b>Merke:</b> Australien und Antarktika liegen ganz auf der Südhalbkugel.<br><b>Schreibweise:</b> Ant<b>ark</b>tika – mit „k“ nach dem „r“.</div>'],
+ ['Die Ozeane','<p>Rund <b>70 %</b> der Erde sind mit Wasser bedeckt. Die <b>drei großen Ozeane</b> sind der <b>Pazifische</b>, der <b>Atlantische</b> und der <b>Indische Ozean</b>. Der <b>kleinste Ozean</b> ist der <b>Arktische Ozean</b> (auch Nordpolarmeer) rund um den Nordpol. Rund um die Antarktis liegt außerdem das Südpolarmeer.</p>'+bars(['PA','AT','IN','AR'].map(k=>[O[k].n.replace(' Ozean',''),O[k].a,'#1767b0']),166),'<div class="merk"><b>Merke:</b> Der Pazifische Ozean ist doppelt auf der Weltkarte – links und rechts, weil die Karte ihn in der Mitte aufschneidet. Antarktika grenzt an alle drei großen Ozeane.</div>','wide'],
+ ['Extra: Wendekreise & Polarkreise','<p>Zwei besondere Breitenkreise sind die <b>Wendekreise</b> (ca. 23° N und 23° S) und die <b>Polarkreise</b> (ca. 66° N und 66° S). Du kannst sie im Globus einschalten – sie sind gelb gestrichelt.</p>','']];
+$('#wissen').innerHTML=W.map(([t,b,m,c])=>`<div class="card ${c||''}"><h2>${t}</h2>${b}${m||''}</div>`).join('');
+
+/* ---------- Quiz ---------- */
+const MC=[
+ ['Wie heißt der längste Breitenkreis?',['Äquator','Nullmeridian','Wendekreis','Polarkreis'],'Der Äquator (0°) ist der längste Breitenkreis – etwa 40.000 km.',[0,0]],
+ ['Durch welchen Ort läuft der Nullmeridian?',['Greenwich (London)','Berlin','Paris','Rom'],'Der Nullmeridian läuft durch die Sternwarte von Greenwich in London.',[0,51]],
+ ['Wie viele Kontinente gibt es?',['7','5','6','8'],'Asien, Afrika, Nordamerika, Südamerika, Antarktika, Europa und Australien.'],
+ ['Welcher ist der größte Kontinent?',['Asien','Afrika','Nordamerika','Antarktika'],'Asien ist mit ca. 44 Mio. km² der größte Kontinent.'],
+ ['Welcher ist der kleinste Kontinent?',['Australien','Europa','Antarktika','Südamerika'],'Australien ist der kleinste Kontinent, knapp vor Europa.'],
+ ['Welcher ist der größte Ozean?',['Pazifischer Ozean','Atlantischer Ozean','Indischer Ozean','Arktischer Ozean'],'Der Pazifik ist größer als alle Landflächen der Erde zusammen.'],
+ ['Auf welchem Kontinent liegt der Südpol?',['Antarktika','Australien','Südamerika','Afrika'],'Der Südpol liegt auf Antarktika – unter dickem Eis.',[0,-90]],
+ ['Was befindet sich am Nordpol?',['Meer mit Eis darauf','ein hoher Berg','die Insel Grönland','der Kontinent Antarktika'],'Am Nordpol gibt es kein Land – nur den Arktischen Ozean mit Meereis.',[0,90]],
+ ['Wie verlaufen Breitenkreise?',['parallel zum Äquator','vom Nordpol zum Südpol','nur über Kontinente','schräg über die Erde'],'Breitenkreise laufen parallel zum Äquator rund um die Erde.'],
+ ['Wie verlaufen Längenkreise (Meridiane)?',['vom Nordpol zum Südpol','parallel zum Äquator','nur auf der Nordhalbkugel','rund um den Nordpol'],'Längenkreise laufen von Pol zu Pol und sind alle gleich lang.'],
+ ['Wie viele Breitengrade gibt es vom Äquator bis zum Nordpol?',['90','180','360','45'],'Vom Äquator (0°) bis zum Pol (90°) sind es 90 Grad.'],
+ ['Bis zu welcher Gradzahl zählt man die Länge nach Osten?',['180°','90°','360°','100°'],'Nach Osten und nach Westen zählt man jeweils bis 180°.'],
+ ['Welche Gradzahl hat der Äquator?',['0°','90°','180°','23°'],'Der Äquator ist der Breitenkreis 0°.'],
+ ['Welche Lage hat der Nordpol?',['90° N','0°','180°','90° O'],'Der Nordpol ist der nördlichste Punkt: 90° nördliche Breite.',[0,90]],
+ ['Der Äquator teilt die Erde in …',['Nord- und Südhalbkugel','West- und Osthalbkugel','Land und Meer','Tag und Nacht'],'Nördlich des Äquators liegt die Nordhalbkugel, südlich die Südhalbkugel.'],
+ ['Der Nullmeridian und der 180. Längenkreis teilen die Erde in …',['West- und Osthalbkugel','Nord- und Südhalbkugel','sieben Kontinente','fünf Ozeane'],'Östlich des Nullmeridians liegt die Osthalbkugel, westlich die Westhalbkugel.'],
+ ['Welcher Ozean liegt zwischen Europa/Afrika und Amerika?',['Atlantischer Ozean','Pazifischer Ozean','Indischer Ozean','Arktischer Ozean'],'Der Atlantik trennt Europa und Afrika von Amerika.',[-35,20]],
+ ['Welcher Ozean liegt zwischen Afrika, Asien und Australien?',['Indischer Ozean','Atlantischer Ozean','Pazifischer Ozean','Arktischer Ozean'],'Das ist der Indische Ozean.',[75,-15]],
+ ['Welche Kontinente liegen ganz auf der Südhalbkugel?',['Australien und Antarktika','Südamerika und Afrika','Afrika und Australien','Südamerika und Antarktika'],'Südamerika und Afrika reichen über den Äquator nach Norden. Nur Australien und Antarktika liegen ganz im Süden.'],
+ ['Durch welche Kontinente läuft der Äquator?',['Südamerika, Afrika und Asien','Europa, Afrika und Asien','Nordamerika und Südamerika','Afrika und Australien'],'Der Äquator läuft durch Südamerika, Afrika und Inseln Asiens (Indonesien).',[20,0]],
+ ['Wie lang ist der Äquator ungefähr?',['40.000 km','4.000 km','400.000 km','1.000 km'],'Einmal um die Erde am Äquator sind es etwa 40.000 km.'],
+ ['Was ist ein Globus?',['ein verkleinertes Modell der Erde','eine flache Landkarte','ein Fernrohr','ein Kompass'],'Ein Globus ist ein kugelförmiges, verkleinertes Modell der Erde.'],
+ ['Wie heißt das Netz aus Breiten- und Längenkreisen?',['Gradnetz','Straßennetz','Kartennetz','Polnetz'],'Breiten- und Längenkreise bilden zusammen das Gradnetz.'],
+ ['Welche Aussage stimmt?',['Alle Längenkreise sind gleich lang.','Alle Breitenkreise sind gleich lang.','Der Nullmeridian ist ein Breitenkreis.','Der Äquator läuft durch Europa.'],'Längenkreise sind alle gleich lang. Breitenkreise werden zu den Polen hin kürzer.'],
+ ['Was nennt man bei einer Lageangabe zuerst?',['die Breite (N oder S)','die Länge (O oder W)','den Kontinent','den Ozean'],'Zuerst die Breite, dann die Länge – zum Beispiel 52° N, 13° O.'],
+ ['Auf welchen Halbkugeln liegt Deutschland?',['Nord- und Osthalbkugel','Süd- und Osthalbkugel','Nord- und Westhalbkugel','Süd- und Westhalbkugel'],'Deutschland liegt nördlich des Äquators und östlich des Nullmeridians.',[10,51]],
+ ['Zu welchem Kontinent gehört Grönland?',['Nordamerika','Europa','Asien','Antarktika'],'Grönland gehört geografisch zu Nordamerika.',[-40,72]],
+ ['Durch welche Kontinente läuft der Nullmeridian?',['Europa, Afrika und Antarktika','Europa, Asien und Afrika','Nordamerika und Südamerika','Afrika und Australien'],'Der Nullmeridian läuft durch Europa (z. B. England, Frankreich), Afrika und Antarktika.',[0,20]]];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuf(a).slice(0,n);
+const BASE={grid:true,lines:true,deg:false,cn:false,on:false,poles:false,extra:false};
+const ALL={...BASE,cn:true,on:true,poles:true};
+const nameAt=p=>{const k=contAt(p);if(k)return C[k].n;const o=ocean(p[0],p[1]);return o==='CS'?'das Kaspische Meer':O[o].n};
+/* Arbeitsblatt „Kontinente und Ozeane“ – Kreuzworträtsel 2a */
+const KW=[
+ [1,'der größte Ozean','Pazifischer Ozean',['Atlantischer Ozean','Indischer Ozean','Arktischer Ozean'],'Der Pazifische Ozean ist der größte Ozean – größer als alle Kontinente zusammen.',[-150,5]],
+ [2,'Kontinent westlich von Europa','Nordamerika',['Asien','Afrika','Australien'],'Auf der Weltkarte liegt Nordamerika links (westlich) von Europa. Dazwischen liegt der Atlantische Ozean.',[-40,45]],
+ [3,'der kleinste Kontinent','Australien',['Europa','Antarktika','Südamerika'],'Australien ist der kleinste Kontinent – knapp kleiner als Europa.',[134,-25]],
+ [4,'Ozean, der Afrika von Südamerika trennt','Atlantischer Ozean',['Indischer Ozean','Pazifischer Ozean','Arktischer Ozean'],'Zwischen Afrika und Südamerika liegt der Atlantische Ozean.',[-15,-10]],
+ [5,'Kontinent, der im Osten an den Indischen Ozean grenzt','Afrika',['Südamerika','Europa','Nordamerika'],'Afrikas Ostküste liegt am Indischen Ozean.',[45,-5]],
+ [6,'der kleinste Ozean','Arktischer Ozean',['Indischer Ozean','Atlantischer Ozean','Pazifischer Ozean'],'Der Arktische Ozean (auch Nordpolarmeer) rund um den Nordpol ist der kleinste Ozean.',[20,75]],
+ [7,'der Kontinent, auf dem wir leben','Europa',['Asien','Afrika','Nordamerika'],'Deutschland liegt in Europa.',[12,50]],
+ [8,'der größte Kontinent','Asien',['Afrika','Nordamerika','Antarktika'],'Asien ist mit ca. 44 Mio. km² der größte Kontinent.',[90,45]],
+ [9,'Kontinent, der an alle drei Ozeane grenzt','Antarktika',['Afrika','Australien','Südamerika'],'Antarktika liegt ganz im Süden. Der Atlantische, der Indische und der Pazifische Ozean reichen alle bis an ihre Küste.',[20,-70]],
+ [10,'Kontinent im Osten von Australien','Südamerika',['Afrika','Asien','Europa'],'Fährt man von Australien nach Osten über den Pazifischen Ozean, kommt man nach Südamerika.',[-160,-25]]];
+const SP=[
+ ['Antarktika',['Antartika','Antarktica','Antakrtika'],'Ant-ark-ti-ka: Nach dem „r“ kommt ein „k“.'],
+ ['Pazifischer Ozean',['Pazifescher Ozean','Pazivischer Ozean','Patzifischer Ozean'],'Pa-zi-fi-scher: nach dem „f“ ein „i“.'],
+ ['Atlantischer Ozean',['Atlandischer Ozean','Atlantiescher Ozean','Atlanticher Ozean'],'At-lan-ti-scher – mit „t“ und ohne „ie“.'],
+ ['Indischer Ozean',['Indischer ozean','Indisher Ozean','Indischer Ocean'],'„Ozean“ ist ein Nomen und wird großgeschrieben – und auf Deutsch mit „z“.'],
+ ['Australien',['Austalien','Australlien','Austrahlien'],'Aus-tra-li-en – mit „r“ und nur einem „l“.'],
+ ['Arktischer Ozean',['Artkischer Ozean','Arktiescher Ozean','Arktischer ozean'],'Ark-ti-scher Ozean – „Ozean“ immer groß.']];
+const TAPS=[...CK.map(k=>['c',k]),['o','PA'],['o','AT'],['o','IN'],['o','AR']];
+const tgtName=t=>t[0]==='c'?C[t[1]].n:O[t[1]].n;
+function mkKW(m){return{tag:'Kreuzworträtsel · Nr. '+m[0],q:m[1],opts:[m[2],...m[3]],ans:m[2],ex:m[4],view:{p:m[5],z:1,lay:BASE},after:ALL}}
+function mkSpell(s){return{tag:'Rechtschreibung',q:'Welche Schreibweise ist richtig?',opts:[s[0],...s[1]],ans:s[0],ex:s[2],view:{p:[10,20],z:1,lay:ALL}}}
+function mkMeer(){return{tag:'Lösungswort · 2b',q:'Wie heißt das Nebenmeer des Atlantischen Ozeans zwischen Europa und Afrika?',opts:['Mittelmeer','Rotes Meer','Ostsee','Arabisches Meer'],ans:'Mittelmeer',ex:'Das Mittelmeer liegt zwischen Europa und Afrika und ist mit dem Atlantischen Ozean verbunden.',view:{p:[15,38],z:2,mk:[18,35],lay:BASE},after:ALL}}
+function mkField(k){return{tag:'Karte · Aufgabe 1',q:'Welcher Begriff gehört in das markierte Feld?',opts:[C[k].n,...pick(CK.filter(x=>x!==k),3).map(x=>C[x].n)],ans:C[k].n,ex:C[k].f,view:{p:C[k].l,z:1.1,hl:k,lay:BASE},after:{cn:true}}}
+function mkOceanField(k){const p=O[k].l[O[k].l.length-1];return{tag:'Karte · Aufgabe 1',q:'Welcher Ozean liegt beim roten Punkt?',opts:[O[k].n,...['PA','AT','IN','AR'].filter(x=>x!==k).map(x=>O[x].n)],ans:O[k].n,ex:O[k].f,view:{p,z:1,mk:p,lay:BASE},after:{on:true,cn:true}}}
+function mkTap(t){const p=t[0]==='c'?C[t[1]].l:O[t[1]].l[0];return{type:'tap',t,tag:'Karte · Aufgabe 1',q:`Tippe auf dem Globus auf: <span style="color:var(--red)">${tgtName(t)}</span>`,ans:tgtName(t),ex:t[0]==='c'?C[t[1]].f:O[t[1]].f,view:{p:t[1]==='AR'?[0,50]:[p[0]+(Math.random()<.5?-35:35),Math.max(-45,Math.min(45,p[1]))],z:1,lay:BASE}}}
+function mkMC(m){return{tag:'Gradnetz & Pole',q:m[0],opts:m[1],ans:m[1][0],ex:m[2],view:{p:m[3]||[10,25],z:1,lay:ALL}}}
+function mkCoord(){let la,lo;do{la=pick([30,60],1)[0]*(Math.random()<.5?1:-1);lo=pick([30,60,90,120,150],1)[0]*(Math.random()<.5?1:-1)}while(Math.abs(la)===Math.abs(lo));
+ const f=(a,b)=>fLat(a)+', '+fLon(b),ok=f(la,lo);
+ return{tag:'Lage im Gradnetz',q:'Welche Lage hat der rote Punkt?',opts:[ok,f(-la,lo),f(la,-lo),f(-la,-lo)],ans:ok,
+  ex:`Der Punkt liegt ${la>0?'nördlich':'südlich'} vom Äquator auf ${fLat(la)} und ${lo>0?'östlich':'westlich'} vom Nullmeridian auf ${fLon(lo)}. Zuerst die Breite, dann die Länge!`,view:{p:[lo+15,la*.55],z:1,mk:[lo,la],lay:{...BASE,deg:true,poles:true}}}}
+function mkPole(){const n=Math.random()<.5;return{tag:'Gradnetz & Pole',q:'Welcher Punkt ist markiert?',opts:['Nordpol','Südpol','Äquator','Nullmeridian'],ans:n?'Nordpol':'Südpol',ex:n?'Das ist der Nordpol (90° N) im Arktischen Ozean.':'Das ist der Südpol (90° S) auf Antarktika.',view:{p:[20,n?60:-60],z:1,mk:[0,n?90:-90],lay:BASE}}}
+const MCG=MC.filter((_,i)=>![2,3,4,5,16,17,26].includes(i));
+const SETS={
+ ab:{t:'Kontinente & Ozeane',d:'Wie auf dem Arbeitsblatt: Kreuzworträtsel, Karte beschriften, Lösungswort und richtige Schreibweise.',
+  make:()=>shuf([...pick(KW,6).map(mkKW),mkMeer(),...pick(SP,2).map(mkSpell),...pick(TAPS,2).map(mkTap),mkField(pick(CK,1)[0])])},
+ kw:{t:'Nur das Kreuzworträtsel',d:'Alle 10 Fragen aus Aufgabe 2a und das Lösungswort.',make:()=>[...KW.map(mkKW),mkMeer()]},
+ gn:{t:'Gradnetz & Pole',d:'Breiten- und Längenkreise, Äquator, Nullmeridian, Pole und Lage bestimmen.',
+  make:()=>shuf([...pick(MCG,6).map(mkMC),mkCoord(),mkCoord(),mkCoord(),mkPole()])}};
+let tapH=null;
+const G2=Globe($('#g2'),{layers:BASE,onTap:p=>{if(p&&tapH)tapH(p)}});
+$('#qzin').onclick=()=>G2.zoomBy(1.35);$('#qzout').onclick=()=>G2.zoomBy(1/1.35);
+let Q=[],qi=0,res=[],wrong=[],cur='ab',retry=false;const qs=$('#qside');
+const best=k=>{try{return localStorage.getItem('globusBest_'+k)||''}catch(e){return''}};
+function startScreen(){tapH=null;G2.marker(null);G2.highlight(null);G2.layers(ALL);G2.go([10,25],1);
+ qs.innerHTML=`<h2 style="font-size:40px">Welches Quiz?</h2><p style="margin:0">Bei manchen Fragen benutzt du den Globus – du kannst ihn dabei drehen.</p>
+ <div class="opts">${Object.entries(SETS).map(([k,s])=>`<button class="opt" data-s="${k}">${s.t}<span style="display:block;font-weight:600;font-size:16px;color:var(--soft)">${s.d}${best(k)?` · Bestes Ergebnis: ${best(k)}`:''}</span></button>`).join('')}</div>`;
+ qs.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-s]');if(b){cur=b.dataset.s;start()}}}
+function start(list){retry=!!list;Q=list||SETS[cur].make();qi=0;res=[];wrong=[];ask()}
+function head(q){return`<div class="prog">${Q.map((_,i)=>`<i class="${i<res.length?(res[i]?'r':'f'):i===qi?'c':''}"></i>`).join('')}</div>
+ <div style="color:var(--soft);font-weight:800">Frage ${qi+1} von ${Q.length} · ${q.tag}</div><div class="qtext">${q.q}</div>`}
+function answer(q,ok,extra){res.push(ok);if(!ok)wrong.push(q);tapH=null;
+ $('#fb').innerHTML=`<b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?pick(['Richtig!','Super!','Genau!','Klasse!'],1)[0]:'Nicht ganz.'}</b> ${extra||''}${ok?'':'Richtig ist: <b>'+q.ans+'</b>. '}${q.ex}<div style="margin-top:14px"><button class="big alt" id="nx">${qi+1<Q.length?'Weiter':'Ergebnis ansehen'}</button></div>`;
+ $('#nx').onclick=()=>{qi++;qi<Q.length?ask():done()};$('#nx').focus()}
+function reveal(t){if(t[0]==='c'){G2.highlight(t[1]);G2.layers({cn:true});G2.go(C[t[1]].l,1)}else{const p=O[t[1]].l[0];G2.layers({on:true,cn:true});G2.go(t[1]==='AR'?[0,60]:p,1);setTimeout(()=>G2.marker(p),900)}}
+function ask(){const q=Q[qi];
+ G2.highlight(q.view.hl||null);G2.marker(q.view.mk||null);G2.layers(q.view.lay);G2.go(q.view.p,q.view.z);
+ if(q.type==='tap'){
+  qs.innerHTML=head(q)+`<p style="margin:0">Dreh den Globus, bis du es findest, und tippe dann darauf.</p><div><button class="chip" id="idk">Ich weiß es nicht</button></div><div class="fb" id="fb"></div>`;
+  const t=q.t;
+  tapH=p=>{G2.marker(p);const hit=t[0]==='c'?contAt(p)===t[1]:!contAt(p)&&ocean(p[0],p[1])===t[1];$('#idk').remove();
+   if(!hit){setTimeout(()=>reveal(t),700)}else if(t[0]==='c')G2.highlight(t[1]);
+   answer(q,hit,hit?'':`Du hast auf <b>${nameAt(p)}</b> getippt. `)};
+  $('#idk').onclick=()=>{$('#idk').remove();reveal(t);answer(q,false)};return}
+ tapH=null;q.sh=shuf(q.opts);
+ qs.innerHTML=head(q)+`<div class="opts">${q.sh.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="fb" id="fb"></div>`;
+ qs.querySelector('.opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=q.sh[b.dataset.i]===q.ans;
+  qs.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.sh[x.dataset.i]===q.ans)x.classList.add('r')});if(!ok)b.classList.add('f');
+  if(q.after)G2.layers(q.after);answer(q,ok)}}
+function done(){const r=res.filter(Boolean).length,n=Q.length;
+ if(!retry)try{const b=best(cur);if(!b||r/n>parseInt(b)/parseInt(b.split(' von ')[1]))localStorage.setItem('globusBest_'+cur,r+' von '+n)}catch(e){}
+ tapH=null;G2.marker(null);G2.highlight(null);G2.layers(ALL);G2.go([10,25],1);
+ const msg=r===n?'Perfekt! Du bist bereit für die Klausur.':r>=n*.7?'Sehr gut! Nur noch ein paar Kleinigkeiten.':r>=n*.4?'Gut gemacht – übe die Fehler noch einmal.':'Schau dir den Bereich „Wissen“ noch mal an und versuch es erneut.';
+ qs.innerHTML=`<div class="prog">${res.map(x=>`<i class="${x?'r':'f'}"></i>`).join('')}</div><div class="score">${r} von ${n}</div><h2 style="font-size:30px">${msg}</h2>
+ <div style="display:flex;gap:12px;flex-wrap:wrap">${wrong.length?`<button class="big" id="rw">Fehler üben (${wrong.length})</button>`:''}<button class="big alt" id="nw">Nochmal</button><button class="big alt" id="ov" style="background:var(--soft)">Anderes Quiz</button></div>`;
+ if(wrong.length)$('#rw').onclick=()=>start(shuf(wrong.slice()));$('#nw').onclick=()=>start();$('#ov').onclick=startScreen}
+startScreen();
+
+/* ---------- Navigation ---------- */
+function route(){const v=['globus','wissen','quiz'].includes(location.hash.slice(1))?location.hash.slice(1):'globus';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));G1.draw();G2.draw()}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b){location.hash=b.dataset.v;route()}};
+addEventListener('hashchange',route);route();
+
+fetch('cont.json').then(r=>r.json()).then(d=>{LAND=d.map(([k,c])=>({k,g:{type:'MultiPolygon',coordinates:c}}));G1.draw();G2.draw()})
+ .catch(()=>{$('#info').innerHTML='<div class="nm">Die Karte konnte nicht geladen werden.</div><p>Bitte die Seite neu laden.</p>'});
+}
+</script>
+</body>
+</html>

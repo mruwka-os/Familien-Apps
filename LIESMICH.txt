@@ -1,0 +1,27 @@
+UNSERE APPS – so geht's online
+
+ORDNER
+- index.html = Startseite (Kategorien und App-Liste oben im Skript-Teil "Hier pflegen")
+- apps/schule/klasse-5 ... klasse-10 = Lern-Apps je Klasse
+
+ERSTES HOCHLADEN (ca. 5 Minuten, am Mac oder PC)
+1. Diese ZIP-Datei entpacken. Es entsteht der Ordner "familien-apps".
+2. Im Browser app.netlify.com/drop öffnen.
+3. Den ganzen Ordner "familien-apps" auf die Fläche ziehen.
+4. Netlify zeigt einen Link wie https://irgendwas-zufaelliges.netlify.app.
+5. Kostenloses Konto anlegen ("Claim site" / "Sign up"), sonst wird die Seite nach einiger Zeit gelöscht.
+6. Optional: unter "Site configuration" -> "Change site name" einen unauffälligen Namen vergeben.
+
+AUF DEM IPAD
+1. Link in Safari öffnen.
+2. Teilen-Symbol -> "Zum Home-Bildschirm".
+
+NEUE APP HINZUFÜGEN
+1. Die neue HTML-Datei in den passenden Ordner legen, z. B. apps/schule/klasse-5.
+2. In index.html in der Liste APPS eine Zeile ergänzen (Vorlage steht dort).
+3. In Netlify bei der Seite unter "Deploys" den Ordner erneut hineinziehen.
+
+HINWEIS
+Die Seite ist öffentlich erreichbar für jeden, der den Link kennt. Suchmaschinen werden
+gebeten, sie nicht aufzunehmen. Keine persönlichen Daten in die Apps schreiben.
+Der Lernfortschritt wird nur im Browser des jeweiligen Geräts gespeichert.
